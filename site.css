@@ -72,76 +72,8 @@ h1 {
   line-height: 1.2;
 }
 
-.about { display: flex; gap: 40px; align-items: flex-end; }
 .about { display: flex; gap: 48px; align-items: center; }
 .about img {
   flex: none;
   width: clamp(160px, 20vw, 260px);
   height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 50%;
-}
-.about p { max-width: 38ch; font-size: clamp(1.15rem, 1.7vw, 1.45rem); line-height: 1.5; }
-
-.item + .item { margin-top: 48px; }
-.item h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 500; line-height: 1.25; }
-.item p { max-width: 62ch; }
-.item .meta { margin: 6px 0 18px; color: var(--mist); }
-.item li + li { margin-top: 6px; }
-
-dl > div {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 4px 24px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
-}
-dl > div:first-child { padding-top: 0; }
-dt { color: var(--mist); }
-dd { font-size: 1.2rem; line-height: 1.45; }
-
-.certs li {
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 1.2rem;
-}
-.certs li:first-child { padding-top: 0; }
-.certs span { color: var(--mist); font-size: 1rem; }
-
-.contact { padding: clamp(72px, 12vw, 170px) var(--pad); background: var(--ice); color: var(--black); }
-.contact h2 {
-  max-width: 14em;
-  font-size: clamp(2rem, 5.4vw, 4.75rem);
-  font-stretch: 125%;
-  font-weight: 500;
-  line-height: 1.04;
-  letter-spacing: -.03em;
-}
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin: 40px 0 20px; }
-.contact a:hover { color: var(--black); text-decoration-thickness: 2px; }
-.contact :focus-visible { outline-color: var(--black); }
-.contact .button { padding: 14px 24px; background: var(--black); color: var(--ink); text-decoration: none; }
-.contact .button:hover { color: var(--ice); }
-
-footer { padding: 24px var(--pad); color: var(--mist); font-size: .95rem; }
-
-@media (max-width: 720px) {
-  .row, dl > div { grid-template-columns: minmax(0, 1fr); }
-  .about { flex-direction: column; align-items: flex-start; gap: 24px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
-
-@media print {
-  :root { --ink: #000; --mist: #444; --line: #ccc; }
-  body { background: #fff; font-size: 11pt; }
-  .top nav, #field, .actions { display: none; }
-  .top { position: static; background: none; }
-  .hero, .row, .contact { padding: 14px 0; }
-  .contact { background: none; }
-  h1, .contact h2 { font-size: 20pt; }
-}
