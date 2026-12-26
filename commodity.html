@@ -108,3 +108,212 @@
 
     <section class="row">
       <h2 data-t="srcTitle">Source</h2>
+      <p><span data-t="src">Weekly reports by Hammersmith Ltd. Prices in USD per metric ton, FOB: fishmeal with 67% protein from Chile, crude bulk fish oil from Peru and later Chile, corn gluten meal from the US Gulf.</span> <a href="https://hammersmithltd.blogspot.com/">hammersmithltd.blogspot.com</a></p>
+    </section>
+  </main>
+
+  <footer>© 2026 Burak Can Topluoğlu</footer>
+
+  <script>
+  (() => {
+    const T = {
+      en: { join: 'Oil: Peru | Chile' },
+      tr: {
+        pageTitle: 'Balık yağı ve balık unu fiyatları, Burak Can Topluoğlu',
+        join: 'Yağ: Peru | Şili',
+        back: 'Projelere dön',
+        title: 'Balık yağı Ekim 2026’da bir yıl öncesinin üç katını aştı. Balık unu %79 arttı.',
+        intro: 'Yem hammaddesi fiyatlarının nasıl değiştiğini ve birlikte hareket edip etmediğini görmek için 2013-2026 arasındaki haftalık piyasa raporlarını topladım.',
+        modePrice: 'Fiyatlar', modeRatio: 'Yağ / un oranı', pick: 'Çeyrek seçin',
+        quarter: 'Çeyrek', oil: 'Balık yağı', meal: 'Balık unu', corn: 'Mısır gluteni', ratio: 'Yağ / un oranı',
+        findTitle: 'Veri ne gösteriyor?',
+        f1t: 'Balık yağı önce düştü, sonra fırladı',
+        f1: 'Temmuz 2024’te ton başına 5.150 USD iken Temmuz 2025’te 2.150 USD’ye indi. Ekim 2026’da 7.850 USD ile grafiğin en yüksek noktasına ulaştı.',
+        f2t: 'Balık unu daha az değişti',
+        f2: 'Ekim 2025 ile Ekim 2026 arasında balık unu 1.800 USD’den 3.225 USD’ye çıktı. Balık yağı aynı sürede 2.350 USD’den 7.850 USD’ye yükseldi.',
+        f3t: 'Tek endeks yetmez',
+        f3: 'Bir ton balık yağı 2018 ortasında 0,85 ton, 2024 ortasında 3,07 ton balık unu fiyatınaydı. Alım sözleşmesinde her ürünün kendi referans fiyatı olmalı.',
+        howTitle: 'Nasıl yaptım?',
+        h1t: 'Toplama',
+        h1: 'Haftalık piyasa raporlarındaki fiyat tablolarını Python ve BeautifulSoup ile okudum, Ocak 2013 ile Eylül 2023 arasını kapsayan 519 tarihli kayıt oluşturdum. Sonraki 13 nokta raporlardan tek tek eklendi.',
+        h2t: 'Hazırlama',
+        h2: 'Fiyat aralıklarının orta noktasını aldım, eksik fiyatları boş bıraktım. Her nokta çeyrek ortalaması değil, tek bir rapordur: 2023’e kadar çeyreğin ilk geçerli raporu, sonrasında çeyreğin ilk ayından bir rapor.',
+        h3t: 'Sınırlar',
+        h3: 'Bunlar gerçekleşen satışlar değil, piyasa teklifleri. Balık yağı Eylül 2023’e kadar Peru, sonrasında Şili çıkışlı; çünkü Peru için çoğu zaman fiyat verilmemiş. Kesikli çizgi bu değişikliği gösteriyor, iki tarafı karşılaştırırken dikkatli olun.',
+        srcTitle: 'Kaynak',
+        src: 'Hammersmith Ltd haftalık raporları. Fiyatlar USD/ton, FOB: Şili çıkışlı %67 proteinli balık unu, önce Peru sonra Şili çıkışlı ham dökme balık yağı, ABD Körfezi çıkışlı mısır gluteni.'
+      },
+      fr: {
+        pageTitle: 'Prix de l’huile et de la farine de poisson, Burak Can Topluoğlu',
+        join: 'Huile : Pérou | Chili',
+        back: 'Retour aux projets',
+        title: 'En octobre 2026, l’huile de poisson avait plus que triplé en un an. La farine avait pris 79 %.',
+        intro: 'J’ai réuni des rapports de marché hebdomadaires de 2013 à 2026 pour voir comment évoluent les prix des matières premières et s’ils évoluent ensemble.',
+        modePrice: 'Prix', modeRatio: 'Ratio huile / farine', pick: 'Choisir un trimestre',
+        quarter: 'Trimestre', oil: 'Huile', meal: 'Farine', corn: 'Gluten de maïs', ratio: 'Ratio huile / farine',
+        findTitle: 'Ce que montrent les données',
+        f1t: 'L’huile a baissé, puis bondi',
+        f1: 'Elle est passée de 5 150 USD la tonne en juillet 2024 à 2 150 USD en juillet 2025. En octobre 2026, elle atteignait 7 850 USD, le point le plus haut du graphique.',
+        f2t: 'La farine a moins varié',
+        f2: 'Entre octobre 2025 et octobre 2026, la farine est passée de 1 800 à 3 225 USD. L’huile est passée de 2 350 à 7 850 USD sur la même période.',
+        f3t: 'Un seul indice ne suffit pas',
+        f3: 'Une tonne d’huile coûtait autant que 0,85 tonne de farine mi-2018 et 3,07 tonnes mi-2024. Dans un contrat d’achat, chaque produit a besoin de son propre prix de référence.',
+        howTitle: 'Ma méthode',
+        h1t: 'Collecte',
+        h1: 'J’ai lu les tableaux de prix des rapports hebdomadaires avec Python et BeautifulSoup, et constitué 519 relevés datés, de janvier 2013 à septembre 2023. Treize points plus récents ont été ajoutés à partir de rapports individuels.',
+        h2t: 'Préparation',
+        h2: 'J’ai retenu le milieu des fourchettes et laissé vides les prix manquants. Chaque point correspond à un rapport, pas à une moyenne : le premier valide du trimestre jusqu’en 2023, puis un rapport du premier mois du trimestre.',
+        h3t: 'Limites',
+        h3: 'Ce sont des prix proposés, pas des ventes réelles. L’huile vient du Pérou jusqu’en septembre 2023, puis du Chili, car le Pérou était souvent sans prix. La ligne pointillée marque ce changement : comparez les deux côtés avec prudence.',
+        srcTitle: 'Source',
+        src: 'Rapports hebdomadaires de Hammersmith Ltd. Prix en USD la tonne, FOB : farine de poisson à 67 % de protéines du Chili, huile brute en vrac du Pérou puis du Chili, gluten de maïs du golfe des États-Unis.'
+      }
+    };
+
+    // Her satır bir çeyrek: [balık unu, balık yağı, mısır gluteni]
+    const D = [
+      [2065,2325,null],[2090,2525,null],[1660,2125,null],[1415,1925,null],
+      [1435,1875,null],[1585,1925,null],[1890,2000,null],[1785,1875,685],
+      [2370,2525,735],[1990,2525,710],[1610,1925,687.5],[1640,2025,620],
+      [1910,2025,590],[1560,2325,537.5],[1840,2225,620],[1520,2175,555],
+      [1490,1725,605],[1410,1375,595],[1360,1225,605],[1410,1525,577.5],
+      [1960,2025,600],[1740,2525,610],[1560,1325,575],[1590,1525,510],
+      [1540,1525,600],[1510,1725,535],[1560,1875,500],[1260,1825,480],
+      [1305,1825,539.5],[1700,2325,590],[1410,2150,545],[1430,2050,550],
+      [1540,2475,680],[1575,1800,810],[1610,2050,685],[1660,2050,680],
+      [1760,3325,860],[1760,3225,850],[1760,3625,815],[1620,4050,870],
+      [1775,4250,832.5],[1855,4350,772.5],[2005,4350,675],[2060,5250,692.5],
+      [1930,5150,605],[1760,5000,565],[1680,5150,565],[1410,3150,565],
+      [1530,2550,565],[1630,2550,627.5],[1685,2150,570],[1800,2350,552.5],
+      [2230,3050,582.5],[2480,3550,640],[3510,7550,695],[3225,7850,717.5]
+    ];
+    const JOIN = 42.5; // bu noktadan sonra balık yağı Şili çıkışlı
+
+    const $ = (id) => document.getElementById(id);
+    const items = document.querySelectorAll('[data-t]');
+    const langButtons = document.querySelectorAll('#langs button');
+    const modeButtons = document.querySelectorAll('#modes button');
+    const plot = $('plot');
+    const slider = $('when');
+    let lang = 'en';
+    let mode = 'price';
+    let at = D.length - 1;
+    let area = null;
+
+    T.en.pageTitle = document.title;
+    items.forEach((el) => { T.en[el.dataset.t] = el.textContent; });
+
+    const word = (key) => T[lang][key] || T.en[key];
+    const num = (v, digits = 0) => new Intl.NumberFormat(lang, {
+      minimumFractionDigits: digits, maximumFractionDigits: digits, useGrouping: 'always'
+    }).format(v);
+    const money = (v) => (v === null ? '–' : num(v, v % 1 ? 1 : 0) + ' USD');
+
+    function quarter(i) {
+      const y = 2013 + Math.floor(i / 4);
+      const q = (i % 4) + 1;
+      return { en: `Q${q} ${y}`, tr: `${y}, ${q}. çeyrek`, fr: `T${q} ${y}` }[lang];
+    }
+
+    function draw() {
+      const w = plot.clientWidth;
+      if (!w) return;
+      const small = w < 600;
+      const h = small ? 300 : 440;
+      const m = { l: 48, r: small ? 96 : 130, t: 28, b: 34 };
+      const top = mode === 'price' ? 8000 : 3.5;
+      const ticks = mode === 'price' ? [0, 2000, 4000, 6000, 8000] : [0, 1, 2, 3];
+      const x = (i) => m.l + ((w - m.l - m.r) * i) / (D.length - 1);
+      const y = (v) => h - m.b - ((h - m.t - m.b) * v) / top;
+      area = { x0: m.l, width: w - m.l - m.r };
+
+      const series = mode === 'price'
+        ? [
+            { key: 'corn', color: '#94a1ab', values: D.map((d) => d[2]) },
+            { key: 'meal', color: '#f1f5f8', values: D.map((d) => d[0]) },
+            { key: 'oil', color: '#a8d8f5', values: D.map((d) => d[1]) }
+          ]
+        : [{ key: 'ratio', color: '#a8d8f5', values: D.map((d) => d[1] / d[0]) }];
+
+      let s = `<svg viewBox="0 0 ${w} ${h}" height="${h}" role="img" aria-label="${word('title')}">`;
+      ticks.forEach((t) => {
+        const strong = mode === 'ratio' && t === 1;
+        s += `<line x1="${m.l}" x2="${w - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="${strong ? '#94a1ab' : '#20282e'}"/>`;
+        s += `<text x="${m.l - 8}" y="${y(t) + 5}" text-anchor="end">${num(t)}</text>`;
+      });
+      for (let i = 0; i < D.length; i += small ? 12 : 8) {
+        s += `<text x="${x(i)}" y="${h - 8}" text-anchor="middle">${2013 + i / 4}</text>`;
+      }
+      s += `<line x1="${x(JOIN)}" x2="${x(JOIN)}" y1="${m.t}" y2="${h - m.b}" stroke="#94a1ab" stroke-dasharray="3 5"/>`;
+      s += `<text x="${x(JOIN)}" y="16" text-anchor="middle">${word('join')}</text>`;
+      s += `<line x1="${x(at)}" x2="${x(at)}" y1="${m.t}" y2="${h - m.b}" stroke="#94a1ab"/>`;
+      series.forEach((line) => {
+        const points = line.values
+          .map((v, i) => (v === null ? null : `${x(i).toFixed(1)},${y(v).toFixed(1)}`))
+          .filter(Boolean).join(' ');
+        s += `<polyline points="${points}" fill="none" stroke="${line.color}" stroke-width="${line.key === 'corn' ? 2 : 3}" stroke-linejoin="round"/>`;
+        const last = line.values[D.length - 1];
+        const name = mode === 'price' ? word(line.key) : num(last, 2);
+        s += `<text x="${w - m.r + 10}" y="${y(last) + 5}" style="fill:${line.color}">${name}</text>`;
+        if (line.values[at] !== null) {
+          s += `<circle cx="${x(at)}" cy="${y(line.values[at])}" r="5" fill="${line.color}"/>`;
+        }
+      });
+      plot.innerHTML = s + '</svg>';
+
+      const [meal, oil, corn] = D[at];
+      $('r-when').textContent = quarter(at);
+      $('r-oil').textContent = money(oil);
+      $('r-meal').textContent = money(meal);
+      $('r-corn').textContent = money(corn);
+      $('r-ratio').textContent = num(oil / meal, 2);
+      slider.value = at;
+      slider.setAttribute('aria-valuetext',
+        `${quarter(at)}. ${word('oil')} ${money(oil)}, ${word('meal')} ${money(meal)}`);
+    }
+
+    function setLang(next) {
+      lang = next;
+      document.documentElement.lang = lang;
+      document.title = word('pageTitle');
+      items.forEach((el) => { el.textContent = word(el.dataset.t); });
+      langButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+      draw();
+    }
+
+    langButtons.forEach((b) => b.addEventListener('click', () => {
+      setLang(b.dataset.lang);
+      try { localStorage.setItem('lang', lang); } catch { /* kayıt kapalı */ }
+      const url = new URL(location.href);
+      url.searchParams.set('lang', lang);
+      history.replaceState(null, '', url);
+    }));
+
+    modeButtons.forEach((b) => b.addEventListener('click', () => {
+      mode = b.dataset.mode;
+      modeButtons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      draw();
+    }));
+
+    slider.addEventListener('input', () => { at = Number(slider.value); draw(); });
+
+    plot.addEventListener('pointermove', (e) => {
+      if (!area) return;
+      const pos = (e.clientX - plot.getBoundingClientRect().left - area.x0) / area.width;
+      const next = Math.max(0, Math.min(D.length - 1, Math.round(pos * (D.length - 1))));
+      if (next !== at) { at = next; draw(); }
+    });
+
+    let saved = null;
+    try { saved = localStorage.getItem('lang'); } catch { /* kayıt kapalı */ }
+    const choices = [
+      new URLSearchParams(location.search).get('lang'),
+      saved,
+      (navigator.language || '').slice(0, 2).toLowerCase()
+    ];
+    setLang(choices.find((l) => ['en', 'tr', 'fr'].includes(l)) || 'en');
+    window.addEventListener('resize', draw);
+  })();
+  </script>
+</body>
+</html>
