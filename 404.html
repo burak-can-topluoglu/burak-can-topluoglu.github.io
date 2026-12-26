@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found, Burak Can Topluoğlu</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap">
+  <link rel="stylesheet" href="/site.css?v=4">
+  <style>
+    main { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: 80vh; padding: 40px var(--pad); }
+    main h1 { font-size: clamp(2.1rem, 6vw, 5rem); line-height: 1.04; }
+    main p { max-width: 44ch; margin: 24px 0 36px; color: var(--mist); font-size: 1.2rem; }
+    main a { padding: 14px 24px; background: var(--ice); color: var(--black); font-weight: 500; text-decoration: none; }
+    main a:hover { background: var(--ink); color: var(--black); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="t">This page is not here</h1>
+    <p id="p">The address may have changed. Everything is now on the home page.</p>
+    <a id="a" href="/">Go to the home page</a>
+  </main>
+  <script>
+    (() => {
+      const text = {
+        tr: ['Bu sayfa burada değil', 'Adres değişmiş olabilir. Artık her şey ana sayfada.', 'Ana sayfaya git'],
+        fr: ['Cette page n’est pas ici', 'L’adresse a peut-être changé. Tout se trouve désormais sur la page d’accueil.', 'Aller à l’accueil']
+      };
+      let lang = null;
+      try { lang = localStorage.getItem('lang'); } catch { /* kayıt kapalı */ }
+      lang = lang || (navigator.language || '').slice(0, 2).toLowerCase();
+      const t = text[lang];
+      if (!t) return;
+      document.documentElement.lang = lang;
+      ['t', 'p', 'a'].forEach((id, i) => { document.getElementById(id).textContent = t[i]; });
+    })();
+  </script>
+</body>
+</html>
