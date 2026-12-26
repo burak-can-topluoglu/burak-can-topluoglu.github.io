@@ -4,7 +4,7 @@
   --mist: #94a1ab;
   --line: #20282e;
   --ice: #a8d8f5;
-  --pad: clamp(20px, 5vw, 80px);
+  --pad: max(clamp(20px, 5vw, 80px), calc((100vw - 1280px) / 2));
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -73,13 +73,14 @@ h1 {
 }
 
 .about { display: flex; gap: 40px; align-items: flex-end; }
+.about { display: flex; gap: 48px; align-items: center; }
 .about img {
   flex: none;
-  width: clamp(140px, 18vw, 220px);
+  width: clamp(160px, 20vw, 260px);
   height: auto;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.08);
+  border-radius: 50%;
 }
 .about p { max-width: 38ch; font-size: clamp(1.15rem, 1.7vw, 1.45rem); line-height: 1.5; }
 
