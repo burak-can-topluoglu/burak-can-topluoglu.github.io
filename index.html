@@ -1,174 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Analyst - Burak Can Topluoğlu</title>
-    <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #000;
-            color: #fff;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        nav {
-            background-color: #000;
-            padding: 25px 20px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        nav ul {
-            display: flex;
-            justify-content: center;
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            gap: 40px;
-        }
-
-        nav a {
-            color: #fff;
-            text-decoration: none;
-            font-size: 16px;
-            letter-spacing: 1px;
-            transition: all 0.3s ease;
-            position: relative;
-            padding: 5px 0;
-        }
-
-        nav a:hover {
-            color: #ccc;
-        }
-
-        nav a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 1px;
-            bottom: 0;
-            left: 0;
-            background-color: #fff;
-            transition: width 0.3s ease;
-        }
-
-        nav a:hover::after {
-            width: 100%;
-        }
-
-        .container {
-            display: flex;
-            flex: 1;
-            align-items: center;
-            justify-content: center;
-            padding: 40px 20px;
-            gap: 40px;
-        }
-
-        .image-container {
-            flex: 1;
-            max-width: 40%; /* Görsel container boyutu küçültüldü */
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .image-container img {
-            width: 100%;
-            max-width: 350px; /* Görsel boyutu küçültüldü */
-            height: auto;
-            margin-bottom: 15px;
-        }
-
-        .image-caption {
-            font-size: 14px;
-            color: #999;
-            text-align: center;
-            width: 100%;
-            font-style: italic;
-        }
-
-        .text-content {
-            flex: 1;
-            max-width: 50%;
-            padding: 15px;
-        }
-
-        .text-content p {
-            font-size: 18px;
-            line-height: 1.6;
-            color: #ccc;
-            margin-top: 0;
-        }
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            margin-top: auto;
-            background-color: #000;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .copyright, .signature {
-            font-size: 12px;
-            color: #777;
-            margin: 5px 0;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                flex-direction: column;
-                gap: 30px;
-            }
-            
-            .image-container, .text-content {
-                max-width: 100%;
-            }
-
-            .image-container img {
-                max-width: 280px; /* Mobilde daha küçük */
-            }
-
-            nav ul {
-                flex-direction: column;
-                gap: 15px;
-                align-items: center;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Burak Can Topluoğlu, Imports and Data Analysis</title>
+  <meta name="description" content="Portfolio and CV of Burak Can Topluoğlu, an import professional and data analyst in Muğla, Türkiye.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Burak Can Topluoğlu, Imports and Data Analysis">
+  <meta property="og:description" content="I work in imports and think in data.">
+  <meta property="og:image" content="https://burak-can-topluoglu.github.io/profile.png">
+  <meta property="og:url" content="https://burak-can-topluoglu.github.io/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-    <nav>
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-    </nav>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <div class="container">
-        <div class="image-container">
-            <img src="profile.png" alt="Burak Can Topluoğlu" onerror="this.style.display='none'">
-            <div class="image-caption">Analyst - Burak Can Topluoğlu</div>
-        </div>
-        <div class="text-content">
-            <p>As an analyst, I don't just view data as numbers— I transform it into powerful insights that drive strategic decision-making. By leveraging the power of data, I work to help organizations become more efficient and profitable. I have in-depth knowledge of both data analysis and optimizing business processes. In the business world, I use my analytical skills and problem-solving abilities to strengthen data-driven decision-making, improve operational efficiency, and help organizations achieve their goals. My goal is to make a strong impact in both areas and guide organizations towards a future shaped by data</p>
-        </div>
-    </div>
-    
-    <footer>
-        <div class="copyright">
-             All rights reserved. Unauthorized use or reproduction of this content is strictly prohibited.
-        </div>
-        <div class="signature">
-            © 2025 Burak Can Topluoğlu
-        </div>
-    </footer>
-</body>
-</html>
+  <header class="top">
+    <a class="name" href="#main">Burak Can Topluoğlu</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <h1>I work in imports and think in data</h1>
+      <p>Import professional and data analyst in Muğla, Türkiye. I speak Turkish, French and English.</p>
+    </section>
+
+    <canvas id="field" role="img" aria-label="Decorative drawing: many scattered lines merge into one clear line"></canvas>
+
+    <section class="row" id="about">
+      <h2>About</h2>
+      <div class="about">
+        <img src="profile.png" alt="Burak Can Topluoğlu" width="220" height="275">
+        <p>I began with agriculture and feed commodity data in France. Today I work on raw material imports at Kılıç Holding, so I know these markets from both the numbers and the paperwork.</p>
+      </div>
+    </section>
+
+    <section class="row" id="projects">
+      <h2>Projects</h2>
+      <div>
+        <article class="item">
+          <h3>Feed and agriculture commodity analysis</h3>
+          <p class="meta">TECHNA, France. Python, BeautifulSoup, SQL, Excel, Tableau</p>
+          <p>Cleaned and analysed several years of commodity data, then built interactive dashboards and trend forecasts for strategic planning.</p>
+        </article>
+
+        <article class="item">
+          <h3>Market study for Azerbaijan, Turkmenistan and Iraq</h3>
+          <p class="meta">TECHNA, France. SQL, Excel</p>
+          <p>Studied livestock statistics, economic indicators, competitors and prices to assess investment opportunities in three countries.</p>
+        </article>
+
+        <!-- YENİ PROJE ŞABLONU: kopyalayıp doldurun, bu yorumun dışına yapıştırın
+        <article class="item">
+          <h3><a href="PROJE_LINKI">Proje adı</a></h3>
+          <p class="meta">Kullanılan araçlar</p>
+          <p>Problem, yöntem ve sonuç: iki cümle.</p>
+        </article>
+        -->
+      </div>
+    </section>
+
+    <section class="row" id="experience">
+      <h2>Experience</h2>
+      <div>
+        <article class="item">
+          <h3>Kılıç Holding</h3>
+          <p class="meta">Import Specialist Assistant, Muğla. November 2025 to present</p>
+          <ul>
+            <li>Manage import purchasing with raw material producers worldwide</li>
+            <li>Research new suppliers and evaluate commercial proposals</li>
+            <li>Prepare and check shipping, customs and banking documents</li>
+            <li>Track customs, Ministry of Agriculture and Forestry rules and health certificates</li>
+          </ul>
+        </article>
+
+        <article class="item">
+          <h3>FIX Consulting</h3>
+          <p class="meta">Export and Business Development Consultant, Ankara. February to May 2025</p>
+          <ul>
+            <li>Researched markets and competitors in machinery, chemicals, automotive and medical</li>
+            <li>Prepared proposals and coordinated contracts</li>
+            <li>Contacted business customers abroad and tracked the results on dashboards</li>
+          </ul>
+        </article>
+
+        <article class="item">
+          <h3>TECHNA</h3>
+          <p class="meta">Data Analyst Intern, Couëron, France. July to September 2022 and 2023</p>
+          <ul>
+            <li>Worked on commodity data, market research and forecasting</li>
