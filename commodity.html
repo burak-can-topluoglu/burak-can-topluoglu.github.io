@@ -6,6 +6,15 @@
   <title>Fish oil and fishmeal prices, Burak Can Topluoğlu</title>
   <meta name="description" content="Fish oil, fishmeal and corn gluten meal prices from 2013 to 2026, collected from weekly market reports.">
   <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://burak-can-topluoglu.github.io/commodity.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M4 23L11 17L17 20L28 8' fill='none' stroke='%23a8d8f5' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Burak Can Topluoğlu">
+  <meta property="og:title" content="Fish oil more than tripled in a year. Fishmeal was up 79%.">
+  <meta property="og:description" content="Feed raw material prices from 2013 to 2026, with an interactive chart.">
+  <meta property="og:image" content="https://burak-can-topluoglu.github.io/profile.png">
+  <meta property="og:url" content="https://burak-can-topluoglu.github.io/commodity.html">
+  <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap">
@@ -29,17 +38,26 @@
     #plot { margin-top: 20px; touch-action: pan-y; }
     #plot svg { display: block; width: 100%; }
     #plot text { fill: var(--mist); font: 400 14px Archivo, sans-serif; }
-    .chart label { display: block; margin-top: 16px; color: var(--mist); }
+    .hint { max-width: 72ch; margin-top: 12px; color: var(--mist); }
+    .chart label { display: block; margin-top: 24px; color: var(--mist); }
     .chart input { display: block; width: 100%; margin: 8px 0 24px; accent-color: var(--ice); }
-    .read { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px 32px; }
+    .read { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 20px 32px; }
     .read span { display: block; color: var(--mist); }
-    .read strong { font-size: 1.6rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .read strong { font-size: 1.5rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+    details { margin-top: 36px; }
+    summary { cursor: pointer; color: var(--ice); }
+    .scroll { max-height: 420px; margin-top: 16px; overflow: auto; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { padding: 8px 16px 8px 0; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; }
+    thead th { position: sticky; top: 0; background: var(--black); color: var(--mist); font-weight: 400; }
+    tbody th { font-weight: 400; }
   </style>
 </head>
 <body>
   <header class="top">
-    <a class="name" href="index.html#projects">Burak Can Topluoğlu</a>
-    <nav><a href="index.html#projects" data-t="back">Back to projects</a></nav>
+    <a class="name home" href="index.html#projects">Burak Can Topluoğlu</a>
+    <nav><a class="home" href="index.html#projects" data-t="back">Back to projects</a></nav>
     <div class="switch" id="langs" role="group" aria-label="Language">
       <button type="button" data-lang="en" aria-label="EN, English" aria-pressed="true">EN</button>
       <button type="button" data-lang="tr" aria-label="TR, Türkçe" aria-pressed="false">TR</button>
@@ -59,6 +77,7 @@
         <button type="button" data-mode="ratio" aria-pressed="false" data-t="modeRatio">Oil to meal ratio</button>
       </div>
       <div id="plot"></div>
+      <p class="hint" data-t="hint">Prices in USD per metric ton. Each point is one report, not a quarterly average. Fish oil is from Peru before the dashed line and from Chile after it.</p>
       <label for="when" data-t="pick">Choose a quarter</label>
       <input type="range" id="when" min="0" max="55" step="1" value="55">
       <div class="read">
@@ -68,6 +87,10 @@
         <div><span data-t="corn">Corn gluten</span><strong id="r-corn"></strong></div>
         <div><span data-t="ratio">Oil to meal ratio</span><strong id="r-ratio"></strong></div>
       </div>
+      <details>
+        <summary data-t="table">Show the chart as a table</summary>
+        <div class="scroll" tabindex="0"><table id="table"></table></div>
+      </details>
     </section>
 
     <section class="row">
@@ -92,16 +115,20 @@
       <h2 data-t="howTitle">How I built it</h2>
       <div>
         <article class="item">
+          <h3 data-t="h0t">Timeline</h3>
+          <p data-t="h0">I started this work during my internship at TECHNA and updated it for this portfolio in December 2026.</p>
+        </article>
+        <article class="item">
           <h3 data-t="h1t">Collection</h3>
           <p data-t="h1">I used Python and BeautifulSoup to read the price tables in weekly market reports and built a file of 519 dated records from January 2013 to September 2023. Thirteen later points were added from individual reports.</p>
         </article>
         <article class="item">
           <h3 data-t="h2t">Preparation</h3>
-          <p data-t="h2">Price ranges became midpoints, and missing prices were left empty. Each point is one report, not a quarterly average: the first valid one until 2023, then one from the first month of the quarter.</p>
+          <p data-t="h2">Price ranges became midpoints, and missing prices were left empty. Until 2023, each point is the first valid report of the quarter. After that, it is one report from the first month of the quarter.</p>
         </article>
         <article class="item">
           <h3 data-t="h3t">Limits</h3>
-          <p data-t="h3">These are quoted prices, not actual deals. Fish oil is quoted from Peru until September 2023 and from Chile after that, because Peru often had no price. The dashed line marks the change, so compare the two sides with care.</p>
+          <p data-t="h3">These are quoted prices, not actual deals. Fish oil changes from Peru to Chile after September 2023 because Peru often had no price, so compare the two sides with care.</p>
         </article>
       </div>
     </section>
@@ -114,17 +141,20 @@
 
   <footer>© 2026 Burak Can Topluoğlu</footer>
 
+  <script src="data.js"></script>
   <script>
   (() => {
     const T = {
-      en: { join: 'Oil: Peru | Chile' },
+      en: { join: 'Oil: Peru | Chile', unit: 'USD/t' },
       tr: {
         pageTitle: 'Balık yağı ve balık unu fiyatları, Burak Can Topluoğlu',
-        join: 'Yağ: Peru | Şili',
+        join: 'Yağ: Peru | Şili', unit: 'USD/ton',
         back: 'Projelere dön',
         title: 'Balık yağı Ekim 2026’da bir yıl öncesinin üç katını aştı. Balık unu %79 arttı.',
         intro: 'Yem hammaddesi fiyatlarının nasıl değiştiğini ve birlikte hareket edip etmediğini görmek için 2013-2026 arasındaki haftalık piyasa raporlarını topladım.',
         modePrice: 'Fiyatlar', modeRatio: 'Yağ / un oranı', pick: 'Çeyrek seçin',
+        hint: 'Fiyatlar USD/ton. Her nokta çeyrek ortalaması değil, tek bir rapordur. Balık yağı kesikli çizgiden önce Peru, sonra Şili çıkışlıdır.',
+        table: 'Grafiği tablo olarak göster',
         quarter: 'Çeyrek', oil: 'Balık yağı', meal: 'Balık unu', corn: 'Mısır gluteni', ratio: 'Yağ / un oranı',
         findTitle: 'Veri ne gösteriyor?',
         f1t: 'Balık yağı önce düştü, sonra fırladı',
@@ -134,22 +164,26 @@
         f3t: 'Tek endeks yetmez',
         f3: 'Bir ton balık yağı 2018 ortasında 0,85 ton, 2024 ortasında 3,07 ton balık unu fiyatınaydı. Alım sözleşmesinde her ürünün kendi referans fiyatı olmalı.',
         howTitle: 'Nasıl yaptım?',
+        h0t: 'Zaman çizelgesi',
+        h0: 'Bu çalışmaya TECHNA’daki stajımda başladım, Aralık 2026’da portföyüm için güncelledim.',
         h1t: 'Toplama',
         h1: 'Haftalık piyasa raporlarındaki fiyat tablolarını Python ve BeautifulSoup ile okudum, Ocak 2013 ile Eylül 2023 arasını kapsayan 519 tarihli kayıt oluşturdum. Sonraki 13 nokta raporlardan tek tek eklendi.',
         h2t: 'Hazırlama',
-        h2: 'Fiyat aralıklarının orta noktasını aldım, eksik fiyatları boş bıraktım. Her nokta çeyrek ortalaması değil, tek bir rapordur: 2023’e kadar çeyreğin ilk geçerli raporu, sonrasında çeyreğin ilk ayından bir rapor.',
+        h2: 'Fiyat aralıklarının orta noktasını aldım, eksik fiyatları boş bıraktım. 2023’e kadar her nokta çeyreğin ilk geçerli raporu, sonrasında çeyreğin ilk ayından bir rapordur.',
         h3t: 'Sınırlar',
-        h3: 'Bunlar gerçekleşen satışlar değil, piyasa teklifleri. Balık yağı Eylül 2023’e kadar Peru, sonrasında Şili çıkışlı; çünkü Peru için çoğu zaman fiyat verilmemiş. Kesikli çizgi bu değişikliği gösteriyor, iki tarafı karşılaştırırken dikkatli olun.',
+        h3: 'Bunlar gerçekleşen satışlar değil, piyasa teklifleri. Peru için çoğu zaman fiyat verilmediğinden balık yağı Eylül 2023’ten sonra Şili çıkışlı; iki dönemi karşılaştırırken dikkatli olun.',
         srcTitle: 'Kaynak',
         src: 'Hammersmith Ltd haftalık raporları. Fiyatlar USD/ton, FOB: Şili çıkışlı %67 proteinli balık unu, önce Peru sonra Şili çıkışlı ham dökme balık yağı, ABD Körfezi çıkışlı mısır gluteni.'
       },
       fr: {
         pageTitle: 'Prix de l’huile et de la farine de poisson, Burak Can Topluoğlu',
-        join: 'Huile : Pérou | Chili',
+        join: 'Huile : Pérou | Chili', unit: 'USD/t',
         back: 'Retour aux projets',
         title: 'En octobre 2026, l’huile de poisson avait plus que triplé en un an. La farine avait pris 79 %.',
         intro: 'J’ai réuni des rapports de marché hebdomadaires de 2013 à 2026 pour voir comment évoluent les prix des matières premières et s’ils évoluent ensemble.',
         modePrice: 'Prix', modeRatio: 'Ratio huile / farine', pick: 'Choisir un trimestre',
+        hint: 'Prix en USD la tonne. Chaque point correspond à un rapport, pas à une moyenne trimestrielle. L’huile vient du Pérou avant la ligne pointillée et du Chili après.',
+        table: 'Afficher le graphique en tableau',
         quarter: 'Trimestre', oil: 'Huile', meal: 'Farine', corn: 'Gluten de maïs', ratio: 'Ratio huile / farine',
         findTitle: 'Ce que montrent les données',
         f1t: 'L’huile a baissé, puis bondi',
@@ -159,34 +193,20 @@
         f3t: 'Un seul indice ne suffit pas',
         f3: 'Une tonne d’huile coûtait autant que 0,85 tonne de farine mi-2018 et 3,07 tonnes mi-2024. Dans un contrat d’achat, chaque produit a besoin de son propre prix de référence.',
         howTitle: 'Ma méthode',
+        h0t: 'Calendrier',
+        h0: 'J’ai commencé ce travail pendant mon stage chez TECHNA et je l’ai mis à jour pour ce portfolio en décembre 2026.',
         h1t: 'Collecte',
         h1: 'J’ai lu les tableaux de prix des rapports hebdomadaires avec Python et BeautifulSoup, et constitué 519 relevés datés, de janvier 2013 à septembre 2023. Treize points plus récents ont été ajoutés à partir de rapports individuels.',
         h2t: 'Préparation',
-        h2: 'J’ai retenu le milieu des fourchettes et laissé vides les prix manquants. Chaque point correspond à un rapport, pas à une moyenne : le premier valide du trimestre jusqu’en 2023, puis un rapport du premier mois du trimestre.',
+        h2: 'J’ai retenu le milieu des fourchettes et laissé vides les prix manquants. Jusqu’en 2023, chaque point est le premier rapport valide du trimestre. Ensuite, c’est un rapport du premier mois du trimestre.',
         h3t: 'Limites',
-        h3: 'Ce sont des prix proposés, pas des ventes réelles. L’huile vient du Pérou jusqu’en septembre 2023, puis du Chili, car le Pérou était souvent sans prix. La ligne pointillée marque ce changement : comparez les deux côtés avec prudence.',
+        h3: 'Ce sont des prix proposés, pas des ventes réelles. Le Pérou étant souvent sans prix, l’huile vient du Chili après septembre 2023 : comparez les deux périodes avec prudence.',
         srcTitle: 'Source',
         src: 'Rapports hebdomadaires de Hammersmith Ltd. Prix en USD la tonne, FOB : farine de poisson à 67 % de protéines du Chili, huile brute en vrac du Pérou puis du Chili, gluten de maïs du golfe des États-Unis.'
       }
     };
 
-    // Her satır bir çeyrek: [balık unu, balık yağı, mısır gluteni]
-    const D = [
-      [2065,2325,null],[2090,2525,null],[1660,2125,null],[1415,1925,null],
-      [1435,1875,null],[1585,1925,null],[1890,2000,null],[1785,1875,685],
-      [2370,2525,735],[1990,2525,710],[1610,1925,687.5],[1640,2025,620],
-      [1910,2025,590],[1560,2325,537.5],[1840,2225,620],[1520,2175,555],
-      [1490,1725,605],[1410,1375,595],[1360,1225,605],[1410,1525,577.5],
-      [1960,2025,600],[1740,2525,610],[1560,1325,575],[1590,1525,510],
-      [1540,1525,600],[1510,1725,535],[1560,1875,500],[1260,1825,480],
-      [1305,1825,539.5],[1700,2325,590],[1410,2150,545],[1430,2050,550],
-      [1540,2475,680],[1575,1800,810],[1610,2050,685],[1660,2050,680],
-      [1760,3325,860],[1760,3225,850],[1760,3625,815],[1620,4050,870],
-      [1775,4250,832.5],[1855,4350,772.5],[2005,4350,675],[2060,5250,692.5],
-      [1930,5150,605],[1760,5000,565],[1680,5150,565],[1410,3150,565],
-      [1530,2550,565],[1630,2550,627.5],[1685,2150,570],[1800,2350,552.5],
-      [2230,3050,582.5],[2480,3550,640],[3510,7550,695],[3225,7850,717.5]
-    ];
+    const D = FEED_PRICES;
     const JOIN = 42.5; // bu noktadan sonra balık yağı Şili çıkışlı
 
     const $ = (id) => document.getElementById(id);
@@ -199,6 +219,7 @@
     let mode = 'price';
     let at = D.length - 1;
     let area = null;
+    slider.max = D.length - 1;
 
     T.en.pageTitle = document.title;
     items.forEach((el) => { T.en[el.dataset.t] = el.textContent; });
@@ -207,7 +228,8 @@
     const num = (v, digits = 0) => new Intl.NumberFormat(lang, {
       minimumFractionDigits: digits, maximumFractionDigits: digits, useGrouping: 'always'
     }).format(v);
-    const money = (v) => (v === null ? '–' : num(v, v % 1 ? 1 : 0) + ' USD');
+    const plain = (v) => (v === null ? '–' : num(v, v % 1 ? 1 : 0));
+    const money = (v) => (v === null ? '–' : `${plain(v)} ${word('unit')}`);
 
     function quarter(i) {
       const y = 2013 + Math.floor(i / 4);
@@ -272,12 +294,25 @@
         `${quarter(at)}. ${word('oil')} ${money(oil)}, ${word('meal')} ${money(meal)}`);
     }
 
+    function fillTable() {
+      const unit = word('unit');
+      const head = [word('quarter'), `${word('oil')} (${unit})`, `${word('meal')} (${unit})`,
+        `${word('corn')} (${unit})`, word('ratio')];
+      const rows = D.map(([meal, oil, corn], i) =>
+        `<tr><th scope="row">${quarter(i)}</th><td>${plain(oil)}</td><td>${plain(meal)}</td><td>${plain(corn)}</td><td>${num(oil / meal, 2)}</td></tr>`
+      ).reverse().join('');
+      $('table').innerHTML =
+        `<thead><tr>${head.map((t) => `<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${rows}</tbody>`;
+    }
+
     function setLang(next) {
       lang = next;
       document.documentElement.lang = lang;
       document.title = word('pageTitle');
       items.forEach((el) => { el.textContent = word(el.dataset.t); });
       langButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+      document.querySelectorAll('.home').forEach((a) => { a.href = `index.html?lang=${lang}#projects`; });
+      fillTable();
       draw();
     }
 
@@ -315,5 +350,6 @@
     window.addEventListener('resize', draw);
   })();
   </script>
+  <script src="icons.js?v=3"></script>
 </body>
 </html>
