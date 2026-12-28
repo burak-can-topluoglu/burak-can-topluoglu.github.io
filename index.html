@@ -5,7 +5,7 @@
   <meta name="google-site-verification" content="a8any4Q03iGF3YYqhxrMYxRpkuZJN_E1ZuSJUox4cp8" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Burak Can Topluoğlu, Imports and Data Analysis</title>
-  <meta name="description" content="Portfolio and CV of Burak Can Topluoğlu, an import professional and data analyst in Muğla, Türkiye.">
+  <meta name="description" content="Portfolio and CV of Burak Can Topluoğlu, an import specialist and data analyst in Muğla, Türkiye.">
   <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://burak-can-topluoglu.github.io/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M4 23L11 17L17 20L28 8' fill='none' stroke='%23a8d8f5' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -24,7 +24,7 @@
     "name": "Burak Can Topluoğlu",
     "url": "https://burak-can-topluoglu.github.io/",
     "image": "https://burak-can-topluoglu.github.io/profile.png",
-    "jobTitle": "Import Specialist Assistant",
+    "jobTitle": "Import Specialist",
     "worksFor": { "@type": "Organization", "name": "Kılıç Holding" },
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "Hacettepe University" },
     "knowsLanguage": ["tr", "fr", "en"],
@@ -98,8 +98,8 @@
   <header class="top">
     <a class="name" href="#main">Burak Can Topluoğlu</a>
     <nav aria-label="Main menu" data-label="label.nav">
-      <a href="#projects" data-t="nav.projects">Projects</a>
       <a href="#experience" data-t="nav.experience">Experience</a>
+      <a href="#projects" data-t="nav.projects">Projects</a>
       <a href="#skills" data-t="nav.skills">Skills</a>
       <a href="#contact" data-t="nav.contact">Contact</a>
     </nav>
@@ -122,23 +122,7 @@
 
     <canvas id="field" role="img" aria-label="Decorative drawing: many scattered lines merge into one clear line" data-label="label.field"></canvas>
 
-    <section class="row" id="projects">
-      <h2 data-t="projects.title">Projects</h2>
-      <div>
-        <article class="item">
-          <h3><a href="commodity.html" data-t="p1.title">Feed and agriculture commodity analysis</a></h3>
-          <p class="meta" data-t="p1.meta">TECHNA, France. Python, BeautifulSoup, SQL, Excel, Tableau</p>
-          <p data-t="p1.text">Cleaned and analysed several years of commodity data, then built interactive dashboards and trend analyses for strategic planning.</p>
-        </article>
-
-        <article class="item">
-          <h3 data-t="p2.title">Market study for Azerbaijan, Turkmenistan and Iraq</h3>
-          <p class="meta" data-t="p2.meta">TECHNA, France. SQL, Excel</p>
-          <p data-t="p2.text">Studied livestock statistics, economic indicators, competitors and prices to assess investment opportunities in three countries.</p>
-        </article>
-      </div>
-    </section>
-
+    <!-- İthalat süreci bölümünü extras.js, bu bölümün hemen altına ekler -->
     <section class="row" id="experience">
       <h2 data-t="exp.title">Experience</h2>
       <div>
@@ -146,9 +130,9 @@
           <h3>
             <span class="logo kilic"><img src="logo-kilicdeniz.png" alt="" onerror="this.parentNode.remove()"></span>
             <a href="https://kilicdeniz.com.tr">Kılıç Holding</a>
-            <span class="place">Muğla</span>
+            <span class="place" data-t="kilic.place">Muğla, Türkiye</span>
           </h3>
-          <p class="meta"><span data-t="kilic.role">Import Specialist Assistant</span> · <span data-t="kilic.date">November 2025 – present</span></p>
+          <p class="meta"><span data-t="kilic.role">Import Specialist</span> · <span data-t="kilic.date">November 2025 – present</span></p>
           <ul>
             <li data-t="kilic.1">Manage import purchasing with raw material producers worldwide</li>
             <li data-t="kilic.2">Research new suppliers and evaluate commercial proposals</li>
@@ -161,7 +145,7 @@
           <h3>
             <span class="logo fix"><img src="logo-fix.png" alt="" onerror="this.parentNode.remove()"></span>
             <a href="https://fixdanismanlik.com/">FIX Consulting</a>
-            <span class="place">Ankara</span>
+            <span class="place" data-t="fix.place">Ankara, Türkiye</span>
           </h3>
           <p class="meta"><span data-t="fix.role">Export and Business Development Consultant</span> · <span data-t="fix.date">February – May 2025</span></p>
           <ul>
@@ -186,18 +170,27 @@
       </div>
     </section>
 
-    <section class="row" id="about">
-      <h2 data-t="about.title">About</h2>
-      <div class="about">
-        <img src="profile.png" alt="Burak Can Topluoğlu" width="260" height="260">
-        <p data-t="about.text">I began with agriculture and feed commodity data in France. Today I work on raw material imports at Kılıç Holding, so I know these markets from both the numbers and the paperwork.</p>
+    <section class="row" id="projects">
+      <h2 data-t="projects.title">Projects</h2>
+      <div>
+        <article class="item">
+          <h3><a href="commodity.html" data-t="p1.title">Feed and agriculture commodity analysis</a></h3>
+          <p class="meta" data-t="p1.meta">TECHNA, France. Python, BeautifulSoup, SQL, Excel, Tableau</p>
+          <p data-t="p1.text">Cleaned and analysed several years of commodity data, then built interactive dashboards and trend analyses for strategic planning.</p>
+        </article>
+
+        <article class="item">
+          <h3 data-t="p2.title">Market study for Azerbaijan, Turkmenistan and Iraq</h3>
+          <p class="meta" data-t="p2.meta">TECHNA, France. SQL, Excel</p>
+          <p data-t="p2.text">Studied livestock statistics, economic indicators, competitors and prices to assess investment opportunities in three countries.</p>
+        </article>
       </div>
     </section>
 
     <section class="row" id="skills">
       <h2 data-t="skills.title">Skills</h2>
       <dl>
-        <div><dt data-t="s.imports">Imports</dt><dd data-t="s.importsText">Supplier research, proposal evaluation, shipping documents, customs tracking, SAP</dd></div>
+        <div><dt data-t="s.imports">Imports</dt><dd data-t="s.importsText">Supplier research, proposal evaluation, Incoterms, payment methods (letter of credit, cash against documents, advance payment), shipping documents, container tracking, customs tracking, SAP MM</dd></div>
         <div><dt data-t="s.data">Data</dt><dd>Python, SQL, R, Excel, Tableau, Power BI, BigQuery</dd></div>
         <div><dt data-t="s.both">Both</dt><dd data-t="s.bothText">Market research, trend analysis, price and competitor analysis</dd></div>
         <div><dt data-t="s.lang">Languages</dt><dd data-t="s.langText">Turkish (native), French and English (fluent)</dd></div>
@@ -218,6 +211,14 @@
       </ul>
     </section>
 
+    <section class="row" id="about">
+      <h2 data-t="about.title">About</h2>
+      <div class="about">
+        <img src="profile.png" alt="Burak Can Topluoğlu" width="260" height="260">
+        <p data-t="about.text">I began with agriculture and feed commodity data in France. Today I work on raw material imports at Kılıç Holding, so I know these markets from both the numbers and the paperwork.</p>
+      </div>
+    </section>
+
     <section class="contact" id="contact">
       <h2 data-t="contact.title">Get in touch</h2>
       <div class="profiles">
@@ -232,11 +233,11 @@
   </main>
 
   <footer>© 2026 Burak Can Topluoğlu</footer>
-  <script src="lang.js?v=3"></script>
+  <script src="lang.js?v=6"></script>
   <script src="icons.js?v=3"></script>
   <script src="data.js"></script>
   <script src="preview.js"></script>
-  <script src="extras.js?v=2"></script>
+  <script src="extras.js?v=3"></script>
   <script src="site.js"></script>
 </body>
 </html>
