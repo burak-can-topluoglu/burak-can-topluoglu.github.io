@@ -143,4 +143,27 @@
   }
 
   function read() {
-    try { return localStorage.getItem('lang
+    try { return localStorage.getItem('lang'); } catch { return null; }
+  }
+
+  function save(lang) {
+    try { localStorage.setItem('lang', lang); } catch { /* kayıt kapalıysa sorun değil */ }
+  }
+
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const lang = b.dataset.lang;
+    show(lang);
+    save(lang);
+    const url = new URL(location.href);
+    url.searchParams.set('lang', lang);
+    history.replaceState(null, '', url);
+  }));
+
+  // Öncelik: linkteki dil, önceki seçim, tarayıcı dili, İngilizce
+  const choices = [
+    new URLSearchParams(location.search).get('lang'),
+    read(),
+    (navigator.language || '').slice(0, 2).toLowerCase()
+  ];
+  show(choices.find((l) => ['en', 'tr', 'fr'].includes(l)) || 'en');
+})();
