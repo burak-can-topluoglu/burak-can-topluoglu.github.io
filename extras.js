@@ -6,34 +6,43 @@
       title: 'How an import works',
       steps: [
         ['Find the supplier', 'I contact raw material producers and look for alternative suppliers.'],
-        ['Compare the offers', 'I check commercial proposals against product specifications and quality standards.'],
-        ['Prepare the documents', 'I prepare and check invoices, packing lists, bills of lading and banking documents.'],
-        ['Follow the customs process', 'I track customs, Ministry of Agriculture and Forestry rules and health certificates.']
+        ['Compare the offers', 'I weigh price, product specifications, quality and delivery terms together.'],
+        ['Agree the contract and order', 'I settle quantity, price, delivery and payment terms, then place the order.'],
+        ['Plan the payment', 'I prepare the banking documents and follow the payment process.'],
+        ['Follow the shipment', 'I track loading and arrival dates.'],
+        ['Check the documents', 'I check the invoice, packing list, bill of lading and health certificate.'],
+        ['Follow the customs process', 'I track customs clearance and Ministry of Agriculture and Forestry rules.'],
+        ['Delivery and storage', 'I coordinate transport to the warehouse and receipt of the goods.']
       ],
-      copy: 'Copy my address', copied: 'Address copied',
-      note: 'You can write to me in Turkish, French or English.'
+      copy: 'Copy my address', copied: 'Address copied'
     },
     tr: {
       title: 'Bir ithalat nasıl ilerler?',
       steps: [
         ['Tedarikçiyi bulmak', 'Hammadde üreticileriyle yazışıyor, alternatif tedarikçiler araştırıyorum.'],
-        ['Teklifleri karşılaştırmak', 'Ticari teklifleri ürün spesifikasyonlarına ve kalite standartlarına göre değerlendiriyorum.'],
-        ['Belgeleri hazırlamak', 'Fatura, çeki listesi, konşimento ve banka belgelerini hazırlayıp kontrol ediyorum.'],
-        ['Gümrük sürecini izlemek', 'Gümrük işlemlerini, Tarım ve Orman Bakanlığı kurallarını ve sağlık sertifikalarını takip ediyorum.']
+        ['Teklifleri karşılaştırmak', 'Fiyatı, ürün spesifikasyonunu, kaliteyi ve teslim şeklini birlikte değerlendiriyorum.'],
+        ['Sözleşme ve sipariş', 'Miktar, fiyat, teslim ve ödeme koşullarını netleştirip siparişi açıyorum.'],
+        ['Ödemeyi planlamak', 'Banka belgelerini hazırlıyor, ödeme sürecini takip ediyorum.'],
+        ['Sevkiyatı izlemek', 'Yükleme ve varış tarihlerini takip ediyorum.'],
+        ['Belgeleri kontrol etmek', 'Fatura, çeki listesi, konşimento ve sağlık sertifikasını kontrol ediyorum.'],
+        ['Gümrük sürecini izlemek', 'Gümrük işlemlerini ve Tarım ve Orman Bakanlığı kurallarını takip ediyorum.'],
+        ['Teslim ve depolama', 'Malın depoya sevkini ve teslim alınmasını koordine ediyorum.']
       ],
-      copy: 'Adresimi kopyala', copied: 'Adres kopyalandı',
-      note: 'Bana Türkçe, Fransızca veya İngilizce yazabilirsiniz.'
+      copy: 'Adresimi kopyala', copied: 'Adres kopyalandı'
     },
     fr: {
       title: 'Comment se déroule un import',
       steps: [
         ['Trouver le fournisseur', 'Je contacte les producteurs de matières premières et je cherche d’autres fournisseurs.'],
-        ['Comparer les offres', 'J’évalue les offres commerciales selon les spécifications et les normes de qualité.'],
-        ['Préparer les documents', 'Je prépare et vérifie factures, listes de colisage, connaissements et documents bancaires.'],
-        ['Suivre la douane', 'Je suis la douane, les règles du ministère turc de l’Agriculture et des Forêts et les certificats sanitaires.']
+        ['Comparer les offres', 'J’évalue ensemble le prix, les spécifications, la qualité et les conditions de livraison.'],
+        ['Contrat et commande', 'Je fixe la quantité, le prix, la livraison et le paiement, puis je passe la commande.'],
+        ['Planifier le paiement', 'Je prépare les documents bancaires et je suis le paiement.'],
+        ['Suivre l’expédition', 'Je suis les dates de chargement et d’arrivée.'],
+        ['Vérifier les documents', 'Je vérifie la facture, la liste de colisage, le connaissement et le certificat sanitaire.'],
+        ['Suivre la douane', 'Je suis le dédouanement et les règles du ministère turc de l’Agriculture et des Forêts.'],
+        ['Livraison et stockage', 'Je coordonne le transport vers l’entrepôt et la réception des marchandises.']
       ],
-      copy: 'Copier mon adresse', copied: 'Adresse copiée',
-      note: 'Vous pouvez m’écrire en turc, en français ou en anglais.'
+      copy: 'Copier mon adresse', copied: 'Adresse copiée'
     }
   };
 
@@ -52,30 +61,44 @@
     }
     .steps h3 { font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 500; line-height: 1.35; }
     .steps p { max-width: 56ch; margin-top: 4px; color: var(--mist); }
+    .port {
+      display: block; width: clamp(180px, 19vw, 250px); max-width: 100%; height: auto; margin-top: 24px;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .port .grey { stroke: var(--mist); stroke-width: 1.5; }
+    .port .blue { stroke: var(--ice); stroke-width: 2.5; }
     .top nav a[aria-current] { color: var(--ice); }
     .contact .copy {
       padding: 0; border: 0; background: none; color: inherit; font: inherit;
       text-decoration: underline; text-underline-offset: .25em; cursor: pointer;
     }
     .contact .copy:hover { text-decoration-thickness: 2px; }
-    .contact .note { margin-top: 6px; }
   </style>`);
 
-  // İthalat adımları
+  // İthalat adımları. Çizim: gemi, liman vinci, kamyon ve depo
   const process = document.createElement('section');
   process.className = 'row';
   process.id = 'process';
   process.innerHTML = `
     <h2><span></span>
-      <svg viewBox="0 0 96 64" aria-hidden="true"
-        style="display:block;width:clamp(84px,9vw,120px);height:auto;margin-top:24px;fill:none;stroke-linecap:round">
-        <g style="stroke:var(--mist);stroke-width:1.5">
-          <circle cx="8" cy="52" r="4"/><circle cx="48" cy="32" r="4"/><circle cx="88" cy="12" r="4"/>
+      <svg class="port" viewBox="0 0 200 72" aria-hidden="true">
+        <g class="grey">
+          <path d="M2 64q6-5 12 0t12 0 12 0 12 0 12 0 12 0"/>
+          <path d="M20 34H34V44H20ZM34 34H48V44H34ZM20 24H34V34H20ZM58 44V28H66V44"/>
+          <path d="M80 70V64H198"/>
+          <path d="M88 64V16M100 64V16M88 40H100M36 16H112M94 4V16M94 4L40 16M94 4L110 16M45 16V22"/>
+          <path d="M112 48H130V58H112ZM130 51H137L141 55V58H130"/>
+          <circle cx="117" cy="61" r="3"/><circle cx="135" cy="61" r="3"/>
+          <path d="M164 64V48H184V64M164 53H184M164 58H184"/>
         </g>
-        <path d="M12 52C30 52 26 32 44 32M52 32C70 32 66 12 84 12" style="stroke:var(--ice);stroke-width:2.5"/>
+        <g class="blue">
+          <path d="M6 44H72L65 58H14Z"/>
+          <path d="M38 22H52V30H38Z"/>
+          <path d="M152 64V38L174 26L196 38V64"/>
+        </g>
       </svg>
     </h2>
-    <ol class="steps">${'<li><h3></h3><p></p></li>'.repeat(4)}</ol>`;
+    <ol class="steps">${'<li><h3></h3><p></p></li>'.repeat(text.en.steps.length)}</ol>`;
   document.getElementById('about').after(process);
 
   // E-postayı kopyalama
@@ -85,10 +108,6 @@
   copy.className = 'copy';
   copy.setAttribute('aria-live', 'polite');
   contact.querySelector('.actions').append(copy);
-
-  const note = document.createElement('p');
-  note.className = 'note';
-  contact.append(note);
 
   const root = document.documentElement;
   const current = () => text[root.lang] || text.en;
@@ -102,7 +121,7 @@
       timer = setTimeout(() => { copy.textContent = current().copy; }, 2500);
     } catch {
       // Kopyalama engelliyse adresi seçili hale getirir
-      getSelection().selectAllChildren(contact.querySelector('.actions + p'));
+      getSelection().selectAllChildren(contact.querySelector('.address'));
     }
   });
 
@@ -114,7 +133,6 @@
       li.querySelector('p').textContent = t.steps[i][1];
     });
     copy.textContent = t.copy;
-    note.textContent = t.note;
   }
   translate();
   new MutationObserver(translate).observe(root, { attributes: true, attributeFilter: ['lang'] });
