@@ -78,7 +78,7 @@
         <button type="button" data-mode="ratio" aria-pressed="false" data-t="modeRatio">Oil to meal ratio</button>
       </div>
       <div id="plot"></div>
-      <p class="hint" data-t="hint">Prices in USD per metric ton. Each point is one report, not a quarterly average. Fish oil is from Peru before the dashed line and from Chile after it.</p>
+      <p class="hint" data-t="hint">Prices in USD per metric ton. Each point is one report, not a quarterly average. The dashed line marks the change after September 2023: fish oil is from Peru before it and from Chile after it, because Peru often had no price.</p>
       <label for="when" data-t="pick">Choose a quarter</label>
       <input type="range" id="when" min="0" max="55" step="1" value="55">
       <div class="read">
@@ -99,15 +99,15 @@
       <div>
         <article class="item">
           <h3 data-t="f1t">Fish oil fell, then jumped</h3>
-          <p data-t="f1">It dropped from 5,150 USD per ton in July 2024 to 2,150 USD in July 2025. By October 2026 it had reached 7,850 USD, the highest point in the chart.</p>
+          <p data-t="f1">It dropped from 5,150 USD per metric ton in July 2024 to 2,150 USD in July 2025. By October 2026 it had reached 7,850 USD, the highest point in the chart.</p>
         </article>
         <article class="item">
           <h3 data-t="f2t">Fishmeal moved less</h3>
-          <p data-t="f2">Fishmeal went from 1,800 to 3,225 USD between October 2025 and October 2026. Fish oil went from 2,350 to 7,850 USD over the same period.</p>
+          <p data-t="f2">Fishmeal went from 1,800 to 3,225 USD per metric ton between October 2025 and October 2026. Fish oil went from 2,350 to 7,850 USD over the same period.</p>
         </article>
         <article class="item">
           <h3 data-t="f3t">One index is not enough</h3>
-          <p data-t="f3">One ton of fish oil cost as much as 0.85 tons of fishmeal in mid 2018 and 3.07 tons in mid 2024. A purchase contract should give each product its own reference price.</p>
+          <p data-t="f3">One metric ton of fish oil cost as much as 0.85 metric tons of fishmeal in mid-2018 and 3.07 metric tons in mid-2024. A purchase contract should give each product its own reference price.</p>
         </article>
       </div>
     </section>
@@ -158,14 +158,14 @@
         title: 'Balık yağı Ekim 2026’da bir yıl öncesinin üç katını aştı. Balık unu %79 arttı.',
         intro: 'Yem hammaddesi fiyatlarının nasıl değiştiğini ve birlikte hareket edip etmediğini görmek için 2013-2026 arasındaki haftalık piyasa raporlarını topladım.',
         modePrice: 'Fiyatlar', modeRatio: 'Yağ / un oranı', pick: 'Çeyrek seçin',
-        hint: 'Fiyatlar USD/ton. Her nokta çeyrek ortalaması değil, tek bir rapordur. Balık yağı kesikli çizgiden önce Peru, sonra Şili çıkışlıdır.',
+        hint: 'Fiyatlar USD/ton. Her nokta çeyrek ortalaması değil, tek bir rapordur. Kesikli çizgi Eylül 2023 sonrasındaki değişimi gösterir: Balık yağı çizgiden önce Peru, sonra Şili çıkışlıdır, çünkü Peru için çoğu zaman fiyat verilmemiştir.',
         table: 'Grafiği tablo olarak göster',
         quarter: 'Çeyrek', oil: 'Balık yağı', meal: 'Balık unu', corn: 'Mısır gluteni', ratio: 'Yağ / un oranı',
         findTitle: 'Veri ne gösteriyor?',
         f1t: 'Balık yağı önce düştü, sonra fırladı',
         f1: 'Temmuz 2024’te ton başına 5.150 USD iken Temmuz 2025’te 2.150 USD’ye indi. Ekim 2026’da 7.850 USD ile grafiğin en yüksek noktasına ulaştı.',
         f2t: 'Balık unu daha az değişti',
-        f2: 'Ekim 2025 ile Ekim 2026 arasında balık unu 1.800 USD’den 3.225 USD’ye çıktı. Balık yağı aynı sürede 2.350 USD’den 7.850 USD’ye yükseldi.',
+        f2: 'Ekim 2025 ile Ekim 2026 arasında balık ununun tonu 1.800 USD’den 3.225 USD’ye çıktı. Balık yağı aynı sürede 2.350 USD’den 7.850 USD’ye yükseldi.',
         f3t: 'Tek endeks yetmez',
         f3: 'Bir ton balık yağı 2018 ortasında 0,85 ton, 2024 ortasında 3,07 ton balık unu fiyatınaydı. Alım sözleşmesinde her ürünün kendi referans fiyatı olmalı.',
         howTitle: 'Nasıl yaptım?',
@@ -189,14 +189,14 @@
         title: 'En octobre 2026, l’huile de poisson avait plus que triplé en un an. La farine avait pris 79 %.',
         intro: 'J’ai réuni des rapports de marché hebdomadaires de 2013 à 2026 pour voir comment évoluent les prix des matières premières et s’ils évoluent ensemble.',
         modePrice: 'Prix', modeRatio: 'Ratio huile / farine', pick: 'Choisir un trimestre',
-        hint: 'Prix en USD la tonne. Chaque point correspond à un rapport, pas à une moyenne trimestrielle. L’huile vient du Pérou avant la ligne pointillée et du Chili après.',
+        hint: 'Prix en USD la tonne. Chaque point correspond à un rapport, pas à une moyenne trimestrielle. La ligne pointillée marque le changement après septembre 2023 : l’huile vient du Pérou avant et du Chili après, car le Pérou était souvent sans prix.',
         table: 'Afficher le graphique en tableau',
         quarter: 'Trimestre', oil: 'Huile', meal: 'Farine', corn: 'Gluten de maïs', ratio: 'Ratio huile / farine',
         findTitle: 'Ce que montrent les données',
         f1t: 'L’huile a baissé, puis bondi',
         f1: 'Elle est passée de 5 150 USD la tonne en juillet 2024 à 2 150 USD en juillet 2025. En octobre 2026, elle atteignait 7 850 USD, le point le plus haut du graphique.',
         f2t: 'La farine a moins varié',
-        f2: 'Entre octobre 2025 et octobre 2026, la farine est passée de 1 800 à 3 225 USD. L’huile est passée de 2 350 à 7 850 USD sur la même période.',
+        f2: 'Entre octobre 2025 et octobre 2026, la farine est passée de 1 800 à 3 225 USD la tonne. L’huile est passée de 2 350 à 7 850 USD sur la même période.',
         f3t: 'Un seul indice ne suffit pas',
         f3: 'Une tonne d’huile coûtait autant que 0,85 tonne de farine mi-2018 et 3,07 tonnes mi-2024. Dans un contrat d’achat, chaque produit a besoin de son propre prix de référence.',
         howTitle: 'Ma méthode',
