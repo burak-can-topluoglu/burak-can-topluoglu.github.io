@@ -75,7 +75,7 @@
     .contact .copy:hover { text-decoration-thickness: 2px; }
   </style>`);
 
-  // İthalat adımları. Çizim: gemi, liman vinci, kamyon ve depo
+  // İthalat adımları, Deneyim bölümünün hemen altında. Çizim: gemi, liman vinci, kamyon ve depo
   const process = document.createElement('section');
   process.className = 'row';
   process.id = 'process';
@@ -99,7 +99,7 @@
       </svg>
     </h2>
     <ol class="steps">${'<li><h3></h3><p></p></li>'.repeat(text.en.steps.length)}</ol>`;
-  document.getElementById('about').after(process);
+  document.getElementById('experience').after(process);
 
   // E-postayı kopyalama
   const contact = document.getElementById('contact');
@@ -137,7 +137,7 @@
   translate();
   new MutationObserver(translate).observe(root, { attributes: true, attributeFilter: ['lang'] });
 
-  // Menüde bulunulan bölümü vurgulama
+  // Menüde bulunulan bölümü vurgulama. Menü sırası sayfadaki bölüm sırasıyla aynı olmalı
   const links = [...document.querySelectorAll('.top nav a')];
   const sections = links.map((a) => document.querySelector(a.getAttribute('href')));
   let waiting = false;
