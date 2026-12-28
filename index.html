@@ -81,11 +81,9 @@
 
     /* İletişim: dar ekranda başlığın altında, geniş ekranda karşısında */
     .reach { margin-top: 40px; }
-    .contact .actions { gap: 14px 24px; margin: 0; }
-    .contact .address { max-width: 100%; overflow-wrap: anywhere; }
-    .contact .copy { min-width: 5.5em; text-align: left; }
-    .profiles { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 28px; }
-    .profiles img { width: auto; height: 24px; max-width: 110px; margin-right: 10px; object-fit: contain; vertical-align: -6px; }
+    .reach img, .reach svg { width: auto; height: 24px; max-width: 110px; margin-right: 10px; object-fit: contain; vertical-align: -6px; }
+    .reach .mail { overflow-wrap: anywhere; }
+    .profiles { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 20px; }
 
     @media screen and (min-width: 900px) {
       .contact { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
@@ -95,14 +93,10 @@
       .top nav { order: 3; width: 100%; gap: 4px 14px; font-size: .875rem; }
       #field { height: 170px; }
       .logo { width: 82px; height: 48px; }
-      .contact .address { padding: 14px 16px; }
     }
     @media print {
-      .langs, .start, .profiles, .logo { display: none; }
+      .langs, .start, .profiles, .logo, .reach svg { display: none; }
       .reach { margin-top: 8px; }
-      .contact .actions { display: block; }
-      .contact .actions .copy { display: none; }
-      .contact .address { padding: 0; background: none; color: #000; }
     }
   </style>
 </head>
@@ -239,13 +233,10 @@
       </div>
     </section>
 
-    <!-- Kopyala düğmesini extras.js, e-posta adresinin yanına ekler -->
     <section class="contact" id="contact">
       <h2 data-t="contact.title">Get in touch</h2>
       <div class="reach">
-        <div class="actions">
-          <a class="button address" href="mailto:burak.can.topluoglu@outlook.com">burak.can.topluoglu@outlook.com</a>
-        </div>
+        <a class="mail" href="mailto:burak.can.topluoglu@outlook.com"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#000"/><path d="M5 7.5H19V16.5H5ZM5 8L12 13L19 8" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>burak.can.topluoglu@outlook.com</a>
         <div class="profiles">
           <a href="https://www.linkedin.com/in/burak-can-topluoglu"><img src="logo-linkedin.webp" alt="" onerror="this.remove()">LinkedIn</a>
           <a href="https://theorg.com/org/kilic-holding-a-s/person/burak-can-topluoglu"><img src="logo-theorg.avif" alt="" onerror="this.remove()">The Org</a>
@@ -255,11 +246,11 @@
   </main>
 
   <footer>© 2026 Burak Can Topluoğlu</footer>
-  <script src="lang.js?v=8"></script>
+  <script src="lang.js?v=9"></script>
   <script src="icons.js?v=3"></script>
   <script src="data.js"></script>
   <script src="preview.js"></script>
-  <script src="extras.js?v=5"></script>
+  <script src="extras.js?v=6"></script>
   <script src="site.js"></script>
 </body>
 </html>
