@@ -79,12 +79,18 @@
     .logo.fix { background: #141414; }
     .logo.fix img { transform: scale(1.2); }
 
-    /* İletişim: önce e-posta, altında profiller */
-    .contact .actions { gap: 14px 24px; margin: 40px 0 0; }
+    /* İletişim: dar ekranda başlığın altında, geniş ekranda karşısında */
+    .reach { margin-top: 40px; }
+    .contact .actions { gap: 14px 24px; margin: 0; }
     .contact .address { max-width: 100%; overflow-wrap: anywhere; }
-    .profiles { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 32px; }
+    .contact .copy { min-width: 5.5em; text-align: left; }
+    .profiles { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 28px; }
     .profiles img { width: auto; height: 24px; max-width: 110px; margin-right: 10px; object-fit: contain; vertical-align: -6px; }
 
+    @media screen and (min-width: 900px) {
+      .contact { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
+      .reach { flex: none; margin-top: 0; }
+    }
     @media (max-width: 720px) {
       .top nav { order: 3; width: 100%; gap: 4px 14px; font-size: .875rem; }
       #field { height: 170px; }
@@ -93,7 +99,8 @@
     }
     @media print {
       .langs, .start, .profiles, .logo { display: none; }
-      .contact .actions { display: block; margin: 8px 0; }
+      .reach { margin-top: 8px; }
+      .contact .actions { display: block; }
       .contact .actions .copy { display: none; }
       .contact .address { padding: 0; background: none; color: #000; }
     }
@@ -235,12 +242,14 @@
     <!-- Kopyala düğmesini extras.js, e-posta adresinin yanına ekler -->
     <section class="contact" id="contact">
       <h2 data-t="contact.title">Get in touch</h2>
-      <div class="actions">
-        <a class="button address" href="mailto:burak.can.topluoglu@outlook.com">burak.can.topluoglu@outlook.com</a>
-      </div>
-      <div class="profiles">
-        <a href="https://www.linkedin.com/in/burak-can-topluoglu"><img src="logo-linkedin.webp" alt="" onerror="this.remove()">LinkedIn</a>
-        <a href="https://theorg.com/org/kilic-holding-a-s/person/burak-can-topluoglu"><img src="logo-theorg.avif" alt="" onerror="this.remove()">The Org</a>
+      <div class="reach">
+        <div class="actions">
+          <a class="button address" href="mailto:burak.can.topluoglu@outlook.com">burak.can.topluoglu@outlook.com</a>
+        </div>
+        <div class="profiles">
+          <a href="https://www.linkedin.com/in/burak-can-topluoglu"><img src="logo-linkedin.webp" alt="" onerror="this.remove()">LinkedIn</a>
+          <a href="https://theorg.com/org/kilic-holding-a-s/person/burak-can-topluoglu"><img src="logo-theorg.avif" alt="" onerror="this.remove()">The Org</a>
+        </div>
       </div>
     </section>
   </main>
