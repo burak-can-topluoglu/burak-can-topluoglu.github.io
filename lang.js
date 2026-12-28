@@ -1,243 +1,171 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="google-site-verification" content="a8any4Q03iGF3YYqhxrMYxRpkuZJN_E1ZuSJUox4cp8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Burak Can Topluoğlu, Imports and Data Analysis</title>
-  <meta name="description" content="Portfolio and CV of Burak Can Topluoğlu, an import specialist and data analyst in Muğla, Türkiye.">
-  <meta name="theme-color" content="#000000">
-  <link rel="canonical" href="https://burak-can-topluoglu.github.io/">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M4 23L11 17L17 20L28 8' fill='none' stroke='%23a8d8f5' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Burak Can Topluoğlu">
-  <meta property="og:title" content="Burak Can Topluoğlu, Imports and Data Analysis">
-  <meta property="og:description" content="I work in imports and think in data.">
-  <meta property="og:image" content="https://burak-can-topluoglu.github.io/profile.png">
-  <meta property="og:image:alt" content="Burak Can Topluoğlu">
-  <meta property="og:url" content="https://burak-can-topluoglu.github.io/">
-  <meta name="twitter:card" content="summary">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Burak Can Topluoğlu",
-    "url": "https://burak-can-topluoglu.github.io/",
-    "image": "https://burak-can-topluoglu.github.io/profile.png",
-    "jobTitle": "Import Specialist",
-    "worksFor": { "@type": "Organization", "name": "Kılıç Holding" },
-    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Hacettepe University" },
-    "knowsLanguage": ["tr", "fr", "en"],
-    "knowsAbout": ["Import operations", "Foreign trade", "Data analysis", "Market research"],
-    "sameAs": [
-      "https://www.linkedin.com/in/burak-can-topluoglu",
-      "https://theorg.com/org/kilic-holding-a-s/person/burak-can-topluoglu"
-    ]
+(() => {
+  const text = {
+    tr: {
+      'page.title': 'Burak Can Topluoğlu, İthalat ve Veri Analizi',
+      'page.description': 'Muğla’da çalışan ithalat uzmanı ve veri analisti Burak Can Topluoğlu’nun portföyü ve özgeçmişi.',
+      'skip': 'İçeriğe geç',
+      'nav.projects': 'Projeler',
+      'nav.experience': 'Deneyim',
+      'nav.skills': 'Yetkinlikler',
+      'nav.contact': 'İletişim',
+      'hero.title': 'İthalatta çalışıyor, veriyle düşünüyorum',
+      'hero.text': 'Hammadde ithalatı, tedarikçi değerlendirmesi ve piyasa analizinde veriyi kullanıyorum. Muğla’dayım; Türkçe, Fransızca ve İngilizce çalışıyorum.',
+      'about.title': 'Hakkımda',
+      'about.text': 'İşe Fransa’da tarım ve yem emtiası verileriyle başladım. Bugün Kılıç Holding’de hammadde ithalatında çalışıyorum; bu pazarları hem rakamlarından hem evraklarından tanıyorum.',
+      'projects.title': 'Projeler',
+      'p1.title': 'Yem ve tarım emtiası analizi',
+      'p1.meta': 'TECHNA, Fransa. Python, BeautifulSoup, SQL, Excel, Tableau',
+      'p1.text': 'Birkaç yıllık emtia verisini temizleyip analiz ettim, ardından stratejik planlama için etkileşimli panolar ve trend analizleri hazırladım.',
+      'p2.title': 'Azerbaycan, Türkmenistan ve Irak pazar araştırması',
+      'p2.meta': 'TECHNA, Fransa. SQL, Excel',
+      'p2.text': 'Üç ülkedeki yatırım fırsatlarını değerlendirmek için hayvancılık istatistiklerini, ekonomik göstergeleri, rakipleri ve fiyatları inceledim.',
+      'exp.title': 'Deneyim',
+      'kilic.place': 'Muğla, Türkiye',
+      'kilic.role': 'İthalat Uzmanı',
+      'kilic.date': 'Kasım 2025 – günümüz',
+      'kilic.1': 'Dünya genelindeki hammadde üreticileriyle ithalat satınalma sürecini yürütüyorum',
+      'kilic.2': 'Yeni tedarikçiler araştırıyor, ticari teklifleri değerlendiriyorum',
+      'kilic.3': 'Sevkiyat, gümrük ve banka belgelerini hazırlayıp kontrol ediyorum',
+      'kilic.4': 'Gümrük işlemlerini, Tarım ve Orman Bakanlığı kurallarını ve sağlık sertifikalarını takip ediyorum',
+      'fix.place': 'Ankara, Türkiye',
+      'fix.role': 'İhracat ve İş Geliştirme Danışmanı',
+      'fix.date': 'Şubat – Mayıs 2025',
+      'fix.1': 'Makine, kimya, otomotiv ve medikal sektörlerinde pazar ve rakip araştırması yaptım',
+      'fix.2': 'Teklifler hazırladım, sözleşme süreçlerini koordine ettim',
+      'fix.3': 'Yurt dışındaki kurumsal müşterilerle iletişim kurdum, sonuçları panolarla takip ettim',
+      'techna.place': 'Couëron, Fransa',
+      'techna.role': 'Veri Analisti Stajyeri',
+      'techna.date': 'Temmuz – Eylül, 2022 ve 2023',
+      'techna.1': 'Emtia verileri, pazar araştırması ve tahminleme üzerine çalıştım',
+      'techna.2': 'Toplantılarda sözlü çeviri yaptım, ürün modüllerini Fransızca ve Türkçe arasında çevirdim',
+      'skills.title': 'Yetkinlikler',
+      's.imports': 'İthalat',
+      's.importsText': 'Tedarikçi araştırması, teklif değerlendirme, sevkiyat belgeleri, gümrük takibi, SAP',
+      's.data': 'Veri',
+      's.both': 'Her ikisi',
+      's.bothText': 'Pazar araştırması, trend analizi, fiyat ve rakip analizi',
+      's.lang': 'Diller',
+      's.langText': 'Türkçe (ana dil), Fransızca ve İngilizce (akıcı)',
+      'edu.title': 'Eğitim ve sertifikalar',
+      'edu.degree': 'Fransızca Öğretmenliği, lisans',
+      'edu.uni': 'Hacettepe Üniversitesi, 2018-2024',
+      'edu.trade': 'Dış Ticaret',
+      'edu.penn': 'Pennsylvania Üniversitesi',
+      'contact.title': 'İletişime geçin',
+      'contact.mail': 'Bana e-posta gönderin',
+      'contact.linkedin': 'LinkedIn profilim',
+      'contact.theorg': 'The Org profilim',
+      'label.nav': 'Ana menü',
+      'label.lang': 'Dil',
+      'label.field': 'Dekoratif çizim: dağınık çizgiler tek bir net çizgide birleşiyor'
+    },
+    fr: {
+      'page.title': 'Burak Can Topluoğlu, import et analyse de données',
+      'page.description': 'Portfolio et CV de Burak Can Topluoğlu, spécialiste import et analyste de données à Muğla, en Turquie.',
+      'skip': 'Aller au contenu',
+      'nav.projects': 'Projets',
+      'nav.experience': 'Expérience',
+      'nav.skills': 'Compétences',
+      'nav.contact': 'Contact',
+      'hero.title': 'Je travaille dans l’import et je raisonne en données',
+      'hero.text': 'J’utilise les données dans l’import de matières premières, l’évaluation des fournisseurs et l’analyse de marché. Basé à Muğla, en Turquie, je travaille en turc, français et anglais.',
+      'about.title': 'À propos',
+      'about.text': 'J’ai commencé en France, avec les données des matières premières agricoles et de l’alimentation animale. Aujourd’hui, je travaille sur l’import de matières premières chez Kılıç Holding : je connais ces marchés par les chiffres et par les documents.',
+      'projects.title': 'Projets',
+      'p1.title': 'Analyse des matières premières agricoles et de l’alimentation animale',
+      'p1.meta': 'TECHNA, France. Python, BeautifulSoup, SQL, Excel, Tableau',
+      'p1.text': 'Nettoyage et analyse de plusieurs années de données, puis création de tableaux de bord interactifs et d’analyses de tendances pour la planification stratégique.',
+      'p2.title': 'Étude de marché : Azerbaïdjan, Turkménistan et Irak',
+      'p2.meta': 'TECHNA, France. SQL, Excel',
+      'p2.text': 'Étude des statistiques d’élevage, des indicateurs économiques, des concurrents et des prix pour évaluer les possibilités d’investissement dans trois pays.',
+      'exp.title': 'Expérience',
+      'kilic.place': 'Muğla, Turquie',
+      'kilic.role': 'Spécialiste import',
+      'kilic.date': 'novembre 2025 – aujourd’hui',
+      'kilic.1': 'Gestion des achats à l’import auprès de producteurs de matières premières du monde entier',
+      'kilic.2': 'Recherche de nouveaux fournisseurs et évaluation des offres commerciales',
+      'kilic.3': 'Préparation et vérification des documents de transport, de douane et de banque',
+      'kilic.4': 'Suivi de la douane, des règles du ministère turc de l’Agriculture et des Forêts et des certificats sanitaires',
+      'fix.place': 'Ankara, Turquie',
+      'fix.role': 'Consultant export et développement commercial',
+      'fix.date': 'février – mai 2025',
+      'fix.1': 'Études de marché et de concurrence : machines, chimie, automobile et médical',
+      'fix.2': 'Préparation d’offres et coordination de contrats',
+      'fix.3': 'Prise de contact avec des entreprises à l’étranger et suivi des résultats sur tableaux de bord',
+      'techna.place': 'Couëron, France',
+      'techna.role': 'Stagiaire analyste de données',
+      'techna.date': 'juillet – septembre, 2022 et 2023',
+      'techna.1': 'Données de matières premières, études de marché et prévisions',
+      'techna.2': 'Interprétation en réunion et traduction de modules produits entre le français et le turc',
+      'skills.title': 'Compétences',
+      's.imports': 'Import',
+      's.importsText': 'Recherche de fournisseurs, évaluation des offres, documents de transport, suivi douanier, SAP',
+      's.data': 'Données',
+      's.both': 'Les deux',
+      's.bothText': 'Études de marché, analyse des tendances, des prix et de la concurrence',
+      's.lang': 'Langues',
+      's.langText': 'Turc (langue maternelle), français et anglais (courant)',
+      'edu.title': 'Formation et certificats',
+      'edu.degree': 'Licence, enseignement du français',
+      'edu.uni': 'Université Hacettepe, 2018-2024',
+      'edu.trade': 'Commerce extérieur',
+      'edu.penn': 'Université de Pennsylvanie',
+      'contact.title': 'Contactez-moi',
+      'contact.mail': 'M’envoyer un e-mail',
+      'contact.linkedin': 'Voir mon profil LinkedIn',
+      'contact.theorg': 'Voir mon profil The Org',
+      'label.nav': 'Menu principal',
+      'label.lang': 'Langue',
+      'label.field': 'Dessin décoratif : des lignes dispersées se rejoignent en une seule ligne nette'
+    },
+    en: {}
+  };
+
+  const items = document.querySelectorAll('[data-t]');
+  const labels = document.querySelectorAll('[data-label]');
+  const buttons = document.querySelectorAll('[data-lang]');
+  const description = document.querySelector('meta[name="description"]');
+
+  // İngilizce metinler index.html içinden okunur
+  text.en['page.title'] = document.title;
+  text.en['page.description'] = description.content;
+  items.forEach((el) => { text.en[el.dataset.t] = el.firstChild.nodeValue.trim(); });
+  labels.forEach((el) => { text.en[el.dataset.label] = el.getAttribute('aria-label'); });
+
+  function show(lang) {
+    const get = (key) => text[lang][key] || text.en[key];
+    document.documentElement.lang = lang;
+    document.title = get('page.title');
+    description.content = get('page.description');
+    items.forEach((el) => {
+      el.firstChild.nodeValue = get(el.dataset.t) + (el.children.length ? ' ' : '');
+    });
+    labels.forEach((el) => el.setAttribute('aria-label', get(el.dataset.label)));
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   }
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap">
-  <link rel="stylesheet" href="site.css?v=4">
-  <style>
-    .top .name { margin-right: auto; }
-    .langs { display: flex; gap: 4px; }
-    .langs button {
-      padding: 2px 8px;
-      border: 0;
-      background: none;
-      color: var(--mist);
-      font: inherit;
-      cursor: pointer;
-    }
-    .langs button:hover { color: var(--ice); }
-    .langs button[aria-pressed="true"] { background: var(--ice); color: var(--black); }
-    .hero p { max-width: 52ch; }
-    .start { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 36px; }
-    .start .main { padding: 14px 24px; background: var(--ice); color: var(--black); font-weight: 500; text-decoration: none; }
-    .start .main:hover { background: var(--ink); color: var(--black); }
-    .certs a { text-decoration-color: var(--mist); text-decoration-thickness: 1px; }
-    .certs a:hover { text-decoration-color: var(--ice); }
-    #field { height: clamp(220px, 34vh, 380px); }
 
-    /* Deneyim: logo, firma adı ve konum */
-    .job h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-    .job h3 a { text-decoration-color: var(--mist); text-decoration-thickness: 1px; }
-    .job h3 a:hover { text-decoration-color: var(--ice); }
-    .job .meta { margin-top: 10px; }
-    .job .place { color: var(--mist); font-size: 1.0625rem; font-weight: 400; }
-    .job .place::before { content: "· "; }
+  function read() {
+    try { return localStorage.getItem('lang'); } catch { return null; }
+  }
 
-    /* Logolar aynı boyutta kutularda durur, kenar boşlukları kırpılır */
-    .logo { flex: none; width: 96px; height: 56px; overflow: hidden; border-radius: 6px; background: #fff; }
-    .logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .logo.kilic img { object-fit: contain; transform: scale(1.25); }
-    .logo.fix { background: #141414; }
-    .logo.fix img { transform: scale(1.2); }
+  function save(lang) {
+    try { localStorage.setItem('lang', lang); } catch { /* kayıt kapalıysa sorun değil */ }
+  }
 
-    /* İletişim: profiller ve e-posta satırı */
-    .profiles { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 40px; }
-    .profiles img { width: auto; height: 24px; max-width: 110px; margin-right: 10px; object-fit: contain; vertical-align: -6px; }
-    .contact .actions { margin-top: 28px; }
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const lang = b.dataset.lang;
+    show(lang);
+    save(lang);
+    const url = new URL(location.href);
+    url.searchParams.set('lang', lang);
+    history.replaceState(null, '', url);
+  }));
 
-    @media (max-width: 720px) {
-      .top nav { order: 3; width: 100%; gap: 4px 14px; font-size: .875rem; }
-      #field { height: 170px; }
-      .logo { width: 82px; height: 48px; }
-    }
-    @media print {
-      .langs, .start, .profiles, .logo { display: none; }
-      .contact .actions { display: block; margin: 8px 0; }
-      .contact .actions .button, .contact .actions .copy { display: none; }
-    }
-  </style>
-</head>
-<body>
-  <a class="skip" href="#main" data-t="skip">Skip to content</a>
-
-  <header class="top">
-    <a class="name" href="#main">Burak Can Topluoğlu</a>
-    <nav aria-label="Main menu" data-label="label.nav">
-      <a href="#experience" data-t="nav.experience">Experience</a>
-      <a href="#projects" data-t="nav.projects">Projects</a>
-      <a href="#skills" data-t="nav.skills">Skills</a>
-      <a href="#contact" data-t="nav.contact">Contact</a>
-    </nav>
-    <div class="langs" role="group" aria-label="Language" data-label="label.lang">
-      <button type="button" data-lang="en" aria-label="EN, English" aria-pressed="true">EN</button>
-      <button type="button" data-lang="tr" aria-label="TR, Türkçe" aria-pressed="false">TR</button>
-      <button type="button" data-lang="fr" aria-label="FR, Français" aria-pressed="false">FR</button>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="hero">
-      <h1 data-t="hero.title">I work in imports and think in data</h1>
-      <p data-t="hero.text">I bring data to raw material imports, supplier evaluation and market analysis. Based in Muğla, Türkiye, I work in Turkish, French and English.</p>
-      <div class="start">
-        <a class="main" href="#projects" data-t="projects.title">Projects</a>
-        <a href="#contact" data-t="contact.title">Get in touch</a>
-      </div>
-    </section>
-
-    <canvas id="field" role="img" aria-label="Decorative drawing: many scattered lines merge into one clear line" data-label="label.field"></canvas>
-
-    <!-- İthalat süreci bölümünü extras.js, bu bölümün hemen altına ekler -->
-    <section class="row" id="experience">
-      <h2 data-t="exp.title">Experience</h2>
-      <div>
-        <article class="item job">
-          <h3>
-            <span class="logo kilic"><img src="logo-kilicdeniz.png" alt="" onerror="this.parentNode.remove()"></span>
-            <a href="https://kilicdeniz.com.tr">Kılıç Holding</a>
-            <span class="place">Muğla</span>
-          </h3>
-          <p class="meta"><span data-t="kilic.role">Import Specialist</span> · <span data-t="kilic.date">November 2025 – present</span></p>
-          <ul>
-            <li data-t="kilic.1">Manage import purchasing with raw material producers worldwide</li>
-            <li data-t="kilic.2">Research new suppliers and evaluate commercial proposals</li>
-            <li data-t="kilic.3">Prepare and check shipping, customs and banking documents</li>
-            <li data-t="kilic.4">Track customs, Ministry of Agriculture and Forestry rules and health certificates</li>
-          </ul>
-        </article>
-
-        <article class="item job">
-          <h3>
-            <span class="logo fix"><img src="logo-fix.png" alt="" onerror="this.parentNode.remove()"></span>
-            <a href="https://fixdanismanlik.com/">FIX Consulting</a>
-            <span class="place">Ankara</span>
-          </h3>
-          <p class="meta"><span data-t="fix.role">Export and Business Development Consultant</span> · <span data-t="fix.date">February – May 2025</span></p>
-          <ul>
-            <li data-t="fix.1">Researched markets and competitors in machinery, chemicals, automotive and medical</li>
-            <li data-t="fix.2">Prepared proposals and coordinated contracts</li>
-            <li data-t="fix.3">Contacted business customers abroad and tracked the results on dashboards</li>
-          </ul>
-        </article>
-
-        <article class="item job">
-          <h3>
-            <span class="logo techna"><img src="logo-techna.png" alt="" onerror="this.parentNode.remove()"></span>
-            <a href="https://www.groupe-techna.com">TECHNA</a>
-            <span class="place" data-t="techna.place">Couëron, France</span>
-          </h3>
-          <p class="meta"><span data-t="techna.role">Data Analyst Intern</span> · <span data-t="techna.date">July – September 2022 and 2023</span></p>
-          <ul>
-            <li data-t="techna.1">Worked on commodity data, market research and forecasting</li>
-            <li data-t="techna.2">Interpreted in meetings and translated product modules between French and Turkish</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="row" id="projects">
-      <h2 data-t="projects.title">Projects</h2>
-      <div>
-        <article class="item">
-          <h3><a href="commodity.html" data-t="p1.title">Feed and agriculture commodity analysis</a></h3>
-          <p class="meta" data-t="p1.meta">TECHNA, France. Python, BeautifulSoup, SQL, Excel, Tableau</p>
-          <p data-t="p1.text">Cleaned and analysed several years of commodity data, then built interactive dashboards and trend analyses for strategic planning.</p>
-        </article>
-
-        <article class="item">
-          <h3 data-t="p2.title">Market study for Azerbaijan, Turkmenistan and Iraq</h3>
-          <p class="meta" data-t="p2.meta">TECHNA, France. SQL, Excel</p>
-          <p data-t="p2.text">Studied livestock statistics, economic indicators, competitors and prices to assess investment opportunities in three countries.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="row" id="skills">
-      <h2 data-t="skills.title">Skills</h2>
-      <dl>
-        <div><dt data-t="s.imports">Imports</dt><dd data-t="s.importsText">Supplier research, proposal evaluation, shipping documents, customs tracking, SAP</dd></div>
-        <div><dt data-t="s.data">Data</dt><dd>Python, SQL, R, Excel, Tableau, Power BI, BigQuery</dd></div>
-        <div><dt data-t="s.both">Both</dt><dd data-t="s.bothText">Market research, trend analysis, price and competitor analysis</dd></div>
-        <div><dt data-t="s.lang">Languages</dt><dd data-t="s.langText">Turkish (native), French and English (fluent)</dd></div>
-      </dl>
-    </section>
-
-    <section class="row" id="education">
-      <h2 data-t="edu.title">Education and certificates</h2>
-      <ul class="certs">
-        <li data-t="edu.degree">BA, French Language Education <span data-t="edu.uni">Hacettepe University, 2018 to 2024</span></li>
-        <li data-t="edu.trade">Foreign Trade <span>ODTÜ (METU), BİLGEİŞ</span></li>
-        <li><a href="https://www.coursera.org/account/accomplishments/verify/8QBOCEXOIHHB">International Business I</a> <span>Coursera</span></li>
-        <li><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/U5PDPYVXMSBX">Business Analytics</a> <span data-t="edu.penn">University of Pennsylvania</span></li>
-        <li><a href="https://www.coursera.org/account/accomplishments/professional-cert/certificate/RVSO386FLP5N">Google Data Analytics</a> <span>Google</span></li>
-        <li><a href="https://www.coursera.org/account/accomplishments/verify/LLP2NHH0SKIM">Databases and SQL for Data Science with Python</a> <span>IBM</span></li>
-        <li><a href="https://www.coursera.org/account/accomplishments/verify/9HUKXUI4U7CP">Data Visualization with Tableau</a> <span>Coursera</span></li>
-        <li><a href="https://www.coursera.org/account/accomplishments/verify/1FKQP2IU7562">Agile with Atlassian Jira</a> <span>Atlassian</span></li>
-      </ul>
-    </section>
-
-    <section class="row" id="about">
-      <h2 data-t="about.title">About</h2>
-      <div class="about">
-        <img src="profile.png" alt="Burak Can Topluoğlu" width="260" height="260">
-        <p data-t="about.text">I began with agriculture and feed commodity data in France. Today I work on raw material imports at Kılıç Holding, so I know these markets from both the numbers and the paperwork.</p>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <h2 data-t="contact.title">Get in touch</h2>
-      <div class="profiles">
-        <a href="https://www.linkedin.com/in/burak-can-topluoglu"><img src="logo-linkedin.webp" alt="" onerror="this.remove()"><span data-t="contact.linkedin">View my LinkedIn</span></a>
-        <a href="https://theorg.com/org/kilic-holding-a-s/person/burak-can-topluoglu"><img src="logo-theorg.avif" alt="" onerror="this.remove()"><span data-t="contact.theorg">View my The Org profile</span></a>
-      </div>
-      <div class="actions">
-        <a class="button" href="mailto:burak.can.topluoglu@outlook.com" data-t="contact.mail">Send me an email</a>
-        <span class="address">burak.can.topluoglu@outlook.com</span>
-      </div>
-    </section>
-  </main>
-
-  <footer>© 2026 Burak Can Topluoğlu</footer>
-  <script src="lang.js?v=4"></script>
-  <script src="icons.js?v=3"></script>
-  <script src="data.js"></script>
-  <script src="preview.js"></script>
-  <script src="extras.js?v=3"></script>
-  <script src="site.js"></script>
-</body>
-</html>
+  // Öncelik: linkteki dil, önceki seçim, tarayıcı dili, İngilizce
+  const choices = [
+    new URLSearchParams(location.search).get('lang'),
+    read(),
+    (navigator.language || '').slice(0, 2).toLowerCase()
+  ];
+  show(choices.find((l) => ['en', 'tr', 'fr'].includes(l)) || 'en');
+})();
