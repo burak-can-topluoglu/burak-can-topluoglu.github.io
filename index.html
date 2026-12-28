@@ -29,7 +29,10 @@
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "Hacettepe University" },
     "knowsLanguage": ["tr", "fr", "en"],
     "knowsAbout": ["Import operations", "Foreign trade", "Data analysis", "Market research"],
-    "sameAs": ["https://www.linkedin.com/in/burak-can-topluoglu"]
+    "sameAs": [
+      "https://www.linkedin.com/in/burak-can-topluoglu",
+      "https://theorg.com/org/kilic-holding-a-s/person/burak-can-topluoglu"
+    ]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,11 +59,37 @@
     .certs a { text-decoration-color: var(--mist); text-decoration-thickness: 1px; }
     .certs a:hover { text-decoration-color: var(--ice); }
     #field { height: clamp(220px, 34vh, 380px); }
+
+    /* Deneyim: logo, firma adı ve konum */
+    .job h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+    .job h3 a { text-decoration-color: var(--mist); text-decoration-thickness: 1px; }
+    .job h3 a:hover { text-decoration-color: var(--ice); }
+    .job .meta { margin-top: 10px; }
+    .job .place { color: var(--mist); font-size: 1.0625rem; font-weight: 400; }
+    .job .place::before { content: "· "; }
+
+    /* Logolar aynı boyutta kutularda durur, kenar boşlukları kırpılır */
+    .logo { flex: none; width: 96px; height: 56px; overflow: hidden; border-radius: 6px; background: #fff; }
+    .logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .logo.kilic img { object-fit: contain; transform: scale(1.25); }
+    .logo.fix { background: #141414; }
+    .logo.fix img { transform: scale(1.2); }
+
+    /* İletişim: profiller ve e-posta satırı */
+    .profiles { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 40px; }
+    .profiles img { width: auto; height: 24px; max-width: 110px; margin-right: 10px; object-fit: contain; vertical-align: -6px; }
+    .contact .actions { margin-top: 28px; }
+
     @media (max-width: 720px) {
       .top nav { order: 3; width: 100%; gap: 4px 14px; font-size: .875rem; }
       #field { height: 170px; }
+      .logo { width: 82px; height: 48px; }
     }
-    @media print { .langs, .start { display: none; } }
+    @media print {
+      .langs, .start, .profiles, .logo { display: none; }
+      .contact .actions { display: block; margin: 8px 0; }
+      .contact .actions .button, .contact .actions .copy { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -113,9 +142,13 @@
     <section class="row" id="experience">
       <h2 data-t="exp.title">Experience</h2>
       <div>
-        <article class="item">
-          <h3>Kılıç Holding</h3>
-          <p class="meta" data-t="kilic.role">Import Specialist Assistant, Muğla. November 2025 to present</p>
+        <article class="item job">
+          <h3>
+            <span class="logo kilic"><img src="logo-kilicdeniz.png" alt="" onerror="this.parentNode.remove()"></span>
+            <a href="https://kilicdeniz.com.tr">Kılıç Holding</a>
+            <span class="place">Muğla</span>
+          </h3>
+          <p class="meta"><span data-t="kilic.role">Import Specialist Assistant</span> · <span data-t="kilic.date">November 2025 – present</span></p>
           <ul>
             <li data-t="kilic.1">Manage import purchasing with raw material producers worldwide</li>
             <li data-t="kilic.2">Research new suppliers and evaluate commercial proposals</li>
@@ -124,9 +157,13 @@
           </ul>
         </article>
 
-        <article class="item">
-          <h3>FIX Consulting</h3>
-          <p class="meta" data-t="fix.role">Export and Business Development Consultant, Ankara. February to May 2025</p>
+        <article class="item job">
+          <h3>
+            <span class="logo fix"><img src="logo-fix.png" alt="" onerror="this.parentNode.remove()"></span>
+            <a href="https://fixdanismanlik.com/">FIX Consulting</a>
+            <span class="place">Ankara</span>
+          </h3>
+          <p class="meta"><span data-t="fix.role">Export and Business Development Consultant</span> · <span data-t="fix.date">February – May 2025</span></p>
           <ul>
             <li data-t="fix.1">Researched markets and competitors in machinery, chemicals, automotive and medical</li>
             <li data-t="fix.2">Prepared proposals and coordinated contracts</li>
@@ -134,9 +171,13 @@
           </ul>
         </article>
 
-        <article class="item">
-          <h3>TECHNA</h3>
-          <p class="meta" data-t="techna.role">Data Analyst Intern, Couëron, France. July to September 2022 and 2023</p>
+        <article class="item job">
+          <h3>
+            <span class="logo techna"><img src="logo-techna.png" alt="" onerror="this.parentNode.remove()"></span>
+            <a href="https://www.groupe-techna.com">TECHNA</a>
+            <span class="place" data-t="techna.place">Couëron, France</span>
+          </h3>
+          <p class="meta"><span data-t="techna.role">Data Analyst Intern</span> · <span data-t="techna.date">July – September 2022 and 2023</span></p>
           <ul>
             <li data-t="techna.1">Worked on commodity data, market research and forecasting</li>
             <li data-t="techna.2">Interpreted in meetings and translated product modules between French and Turkish</li>
@@ -179,20 +220,23 @@
 
     <section class="contact" id="contact">
       <h2 data-t="contact.title">Get in touch</h2>
+      <div class="profiles">
+        <a href="https://www.linkedin.com/in/burak-can-topluoglu"><img src="logo-linkedin.webp" alt="" onerror="this.remove()"><span data-t="contact.linkedin">View my LinkedIn</span></a>
+        <a href="https://theorg.com/org/kilic-holding-a-s/person/burak-can-topluoglu"><img src="logo-theorg.avif" alt="" onerror="this.remove()"><span data-t="contact.theorg">View my The Org profile</span></a>
+      </div>
       <div class="actions">
         <a class="button" href="mailto:burak.can.topluoglu@outlook.com" data-t="contact.mail">Send me an email</a>
-        <a href="https://www.linkedin.com/in/burak-can-topluoglu" data-t="contact.linkedin">View my LinkedIn</a>
+        <span class="address">burak.can.topluoglu@outlook.com</span>
       </div>
-      <p>burak.can.topluoglu@outlook.com</p>
     </section>
   </main>
 
   <footer>© 2026 Burak Can Topluoğlu</footer>
-  <script src="lang.js?v=2"></script>
+  <script src="lang.js?v=3"></script>
   <script src="icons.js?v=3"></script>
   <script src="data.js"></script>
   <script src="preview.js"></script>
-  <script src="extras.js"></script>
+  <script src="extras.js?v=2"></script>
   <script src="site.js"></script>
 </body>
 </html>
