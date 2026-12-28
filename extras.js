@@ -1,6 +1,4 @@
 (() => {
-  const EMAIL = 'burak.can.topluoglu@outlook.com';
-
   const text = {
     en: {
       title: 'How an import works',
@@ -13,8 +11,7 @@
         ['Check the documents', 'I check the invoice, packing list, bill of lading and health certificate.'],
         ['Follow the customs process', 'I track customs clearance and Ministry of Agriculture and Forestry rules.'],
         ['Delivery and storage', 'I coordinate transport to the warehouse and receipt of the goods.']
-      ],
-      copy: 'Copy', copied: 'Copied'
+      ]
     },
     tr: {
       title: 'Bir ithalat nasıl ilerler?',
@@ -27,8 +24,7 @@
         ['Belgeleri kontrol etmek', 'Fatura, çeki listesi, konşimento ve sağlık sertifikasını kontrol ediyorum.'],
         ['Gümrük sürecini izlemek', 'Gümrük işlemlerini ve Tarım ve Orman Bakanlığı kurallarını takip ediyorum.'],
         ['Teslim ve depolama', 'Malın depoya sevkini ve teslim alınmasını koordine ediyorum.']
-      ],
-      copy: 'Kopyala', copied: 'Kopyalandı'
+      ]
     },
     fr: {
       title: 'Comment se déroule un import',
@@ -41,8 +37,7 @@
         ['Vérifier les documents', 'Je vérifie la facture, la liste de colisage, le connaissement et le certificat sanitaire.'],
         ['Suivre la douane', 'Je suis le dédouanement et les règles du ministère turc de l’Agriculture et des Forêts.'],
         ['Livraison et stockage', 'Je coordonne le transport vers l’entrepôt et la réception des marchandises.']
-      ],
-      copy: 'Copier', copied: 'Copié'
+      ]
     }
   };
 
@@ -68,11 +63,6 @@
     .port .grey { stroke: var(--mist); stroke-width: 1.5; }
     .port .blue { stroke: var(--ice); stroke-width: 2.5; }
     .top nav a[aria-current] { color: var(--ice); }
-    .contact .copy {
-      padding: 0; border: 0; background: none; color: inherit; font: inherit;
-      text-decoration: underline; text-underline-offset: .25em; cursor: pointer;
-    }
-    .contact .copy:hover { text-decoration-thickness: 2px; }
   </style>`);
 
   // İthalat adımları, Yetkinlikler bölümünün hemen altında. Çizim: gemi, liman vinci, kamyon ve depo
@@ -101,38 +91,15 @@
     <ol class="steps">${'<li><h3></h3><p></p></li>'.repeat(text.en.steps.length)}</ol>`;
   document.getElementById('skills').after(process);
 
-  // E-postayı kopyalama
-  const contact = document.getElementById('contact');
-  const copy = document.createElement('button');
-  copy.type = 'button';
-  copy.className = 'copy';
-  copy.setAttribute('aria-live', 'polite');
-  contact.querySelector('.actions').append(copy);
-
   const root = document.documentElement;
-  const current = () => text[root.lang] || text.en;
-  let timer = 0;
-
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-      copy.textContent = current().copied;
-      clearTimeout(timer);
-      timer = setTimeout(() => { copy.textContent = current().copy; }, 2500);
-    } catch {
-      // Kopyalama engelliyse adresi seçili hale getirir
-      getSelection().selectAllChildren(contact.querySelector('.address'));
-    }
-  });
 
   function translate() {
-    const t = current();
+    const t = text[root.lang] || text.en;
     process.querySelector('h2 span').textContent = t.title;
     process.querySelectorAll('li').forEach((li, i) => {
       li.querySelector('h3').textContent = t.steps[i][0];
       li.querySelector('p').textContent = t.steps[i][1];
     });
-    copy.textContent = t.copy;
   }
   translate();
   new MutationObserver(translate).observe(root, { attributes: true, attributeFilter: ['lang'] });
