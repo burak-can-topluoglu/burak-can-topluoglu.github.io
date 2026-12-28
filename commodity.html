@@ -44,6 +44,7 @@
     .read { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 20px 32px; }
     .read span { display: block; color: var(--mist); }
     .read strong { font-size: 1.5rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .disclaimer { max-width: 72ch; margin-top: 18px; color: var(--mist); }
     details { margin-top: 36px; }
     summary { cursor: pointer; color: var(--ice); }
     .scroll { max-height: 420px; margin-top: 16px; overflow: auto; }
@@ -135,7 +136,10 @@
 
     <section class="row">
       <h2 data-t="srcTitle">Source</h2>
-      <p><span data-t="src">Weekly reports by Hammersmith Ltd. Prices in USD per metric ton, FOB: fishmeal with 67% protein from Chile, crude bulk fish oil from Peru and later Chile, corn gluten meal from the US Gulf.</span> <a href="https://hammersmithltd.blogspot.com/">hammersmithltd.blogspot.com</a></p>
+      <div>
+        <p><span data-t="src">Weekly reports by Hammersmith Ltd. Prices in USD per metric ton, FOB: fishmeal with 67% protein from Chile, crude bulk fish oil from Peru and later Chile, corn gluten meal from the US Gulf.</span> <a href="https://hammersmithltd.blogspot.com/">hammersmithltd.blogspot.com</a></p>
+        <p class="disclaimer" data-t="disclaimer">This is a personal portfolio project based on publicly available reports. It does not represent the views of my employer and is not purchasing or investment advice.</p>
+      </div>
     </section>
   </main>
 
@@ -148,6 +152,7 @@
       en: { join: 'Oil: Peru | Chile', unit: 'USD/t' },
       tr: {
         pageTitle: 'Balık yağı ve balık unu fiyatları, Burak Can Topluoğlu',
+        pageDescription: 'Haftalık piyasa raporlarından derlenen 2013-2026 balık yağı, balık unu ve mısır gluteni fiyatları.',
         join: 'Yağ: Peru | Şili', unit: 'USD/ton',
         back: 'Projelere dön',
         title: 'Balık yağı Ekim 2026’da bir yıl öncesinin üç katını aştı. Balık unu %79 arttı.',
@@ -173,10 +178,12 @@
         h3t: 'Sınırlar',
         h3: 'Bunlar gerçekleşen satışlar değil, piyasa teklifleri. Peru için çoğu zaman fiyat verilmediğinden balık yağı Eylül 2023’ten sonra Şili çıkışlı; iki dönemi karşılaştırırken dikkatli olun.',
         srcTitle: 'Kaynak',
-        src: 'Hammersmith Ltd haftalık raporları. Fiyatlar USD/ton, FOB: Şili çıkışlı %67 proteinli balık unu, önce Peru sonra Şili çıkışlı ham dökme balık yağı, ABD Körfezi çıkışlı mısır gluteni.'
+        src: 'Hammersmith Ltd haftalık raporları. Fiyatlar USD/ton, FOB: Şili çıkışlı %67 proteinli balık unu, önce Peru sonra Şili çıkışlı ham dökme balık yağı, ABD Körfezi çıkışlı mısır gluteni.',
+        disclaimer: 'Bu, herkese açık raporlara dayanan kişisel bir portföy çalışmasıdır. İşverenimin görüşünü yansıtmaz, satın alma veya yatırım tavsiyesi değildir.'
       },
       fr: {
         pageTitle: 'Prix de l’huile et de la farine de poisson, Burak Can Topluoğlu',
+        pageDescription: 'Prix de l’huile de poisson, de la farine de poisson et du gluten de maïs de 2013 à 2026, tirés de rapports de marché hebdomadaires.',
         join: 'Huile : Pérou | Chili', unit: 'USD/t',
         back: 'Retour aux projets',
         title: 'En octobre 2026, l’huile de poisson avait plus que triplé en un an. La farine avait pris 79 %.',
@@ -202,7 +209,8 @@
         h3t: 'Limites',
         h3: 'Ce sont des prix proposés, pas des ventes réelles. Le Pérou étant souvent sans prix, l’huile vient du Chili après septembre 2023 : comparez les deux périodes avec prudence.',
         srcTitle: 'Source',
-        src: 'Rapports hebdomadaires de Hammersmith Ltd. Prix en USD la tonne, FOB : farine de poisson à 67 % de protéines du Chili, huile brute en vrac du Pérou puis du Chili, gluten de maïs du golfe des États-Unis.'
+        src: 'Rapports hebdomadaires de Hammersmith Ltd. Prix en USD la tonne, FOB : farine de poisson à 67 % de protéines du Chili, huile brute en vrac du Pérou puis du Chili, gluten de maïs du golfe des États-Unis.',
+        disclaimer: 'Ce travail personnel, réalisé pour mon portfolio, s’appuie sur des rapports accessibles au public. Il ne reflète pas l’avis de mon employeur et ne constitue pas un conseil d’achat ou d’investissement.'
       }
     };
 
@@ -213,6 +221,7 @@
     const items = document.querySelectorAll('[data-t]');
     const langButtons = document.querySelectorAll('#langs button');
     const modeButtons = document.querySelectorAll('#modes button');
+    const description = document.querySelector('meta[name="description"]');
     const plot = $('plot');
     const slider = $('when');
     let lang = 'en';
@@ -222,6 +231,7 @@
     slider.max = D.length - 1;
 
     T.en.pageTitle = document.title;
+    T.en.pageDescription = description.content;
     items.forEach((el) => { T.en[el.dataset.t] = el.textContent; });
 
     const word = (key) => T[lang][key] || T.en[key];
@@ -230,6 +240,17 @@
     }).format(v);
     const plain = (v) => (v === null ? '–' : num(v, v % 1 ? 1 : 0));
     const money = (v) => (v === null ? '–' : `${plain(v)} ${word('unit')}`);
+
+    // Fiyatlardan biri boşsa oran da boş kalır
+    const ratioOf = ([meal, oil]) => (meal === null || oil === null ? null : oil / meal);
+    const ratioText = (row) => {
+      const r = ratioOf(row);
+      return r === null ? '–' : num(r, 2);
+    };
+
+    // Eksenin üst sınırı veriye göre hesaplanır
+    const priceTop = Math.ceil(Math.max(...D.flat()) / 2000) * 2000;
+    const ratioTop = Math.ceil(Math.max(...D.map(ratioOf)) * 2) / 2;
 
     function quarter(i) {
       const y = 2013 + Math.floor(i / 4);
@@ -243,8 +264,10 @@
       const small = w < 600;
       const h = small ? 300 : 440;
       const m = { l: 48, r: small ? 96 : 130, t: 28, b: 34 };
-      const top = mode === 'price' ? 8000 : 3.5;
-      const ticks = mode === 'price' ? [0, 2000, 4000, 6000, 8000] : [0, 1, 2, 3];
+      const top = mode === 'price' ? priceTop : ratioTop;
+      const step = mode === 'price' ? 2000 : 1;
+      const ticks = [];
+      for (let t = 0; t <= top; t += step) ticks.push(t);
       const x = (i) => m.l + ((w - m.l - m.r) * i) / (D.length - 1);
       const y = (v) => h - m.b - ((h - m.t - m.b) * v) / top;
       area = { x0: m.l, width: w - m.l - m.r };
@@ -255,7 +278,7 @@
             { key: 'meal', color: '#f1f5f8', values: D.map((d) => d[0]) },
             { key: 'oil', color: '#a8d8f5', values: D.map((d) => d[1]) }
           ]
-        : [{ key: 'ratio', color: '#a8d8f5', values: D.map((d) => d[1] / d[0]) }];
+        : [{ key: 'ratio', color: '#a8d8f5', values: D.map(ratioOf) }];
 
       let s = `<svg viewBox="0 0 ${w} ${h}" height="${h}" role="img" aria-label="${word('title')}">`;
       ticks.forEach((t) => {
@@ -275,8 +298,10 @@
           .filter(Boolean).join(' ');
         s += `<polyline points="${points}" fill="none" stroke="${line.color}" stroke-width="${line.key === 'corn' ? 2 : 3}" stroke-linejoin="round"/>`;
         const last = line.values[D.length - 1];
-        const name = mode === 'price' ? word(line.key) : num(last, 2);
-        s += `<text x="${w - m.r + 10}" y="${y(last) + 5}" style="fill:${line.color}">${name}</text>`;
+        if (last !== null) {
+          const name = mode === 'price' ? word(line.key) : num(last, 2);
+          s += `<text x="${w - m.r + 10}" y="${y(last) + 5}" style="fill:${line.color}">${name}</text>`;
+        }
         if (line.values[at] !== null) {
           s += `<circle cx="${x(at)}" cy="${y(line.values[at])}" r="5" fill="${line.color}"/>`;
         }
@@ -288,7 +313,7 @@
       $('r-oil').textContent = money(oil);
       $('r-meal').textContent = money(meal);
       $('r-corn').textContent = money(corn);
-      $('r-ratio').textContent = num(oil / meal, 2);
+      $('r-ratio').textContent = ratioText(D[at]);
       slider.value = at;
       slider.setAttribute('aria-valuetext',
         `${quarter(at)}. ${word('oil')} ${money(oil)}, ${word('meal')} ${money(meal)}`);
@@ -298,9 +323,10 @@
       const unit = word('unit');
       const head = [word('quarter'), `${word('oil')} (${unit})`, `${word('meal')} (${unit})`,
         `${word('corn')} (${unit})`, word('ratio')];
-      const rows = D.map(([meal, oil, corn], i) =>
-        `<tr><th scope="row">${quarter(i)}</th><td>${plain(oil)}</td><td>${plain(meal)}</td><td>${plain(corn)}</td><td>${num(oil / meal, 2)}</td></tr>`
-      ).reverse().join('');
+      const rows = D.map((row, i) => {
+        const [meal, oil, corn] = row;
+        return `<tr><th scope="row">${quarter(i)}</th><td>${plain(oil)}</td><td>${plain(meal)}</td><td>${plain(corn)}</td><td>${ratioText(row)}</td></tr>`;
+      }).reverse().join('');
       $('table').innerHTML =
         `<thead><tr>${head.map((t) => `<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${rows}</tbody>`;
     }
@@ -309,6 +335,7 @@
       lang = next;
       document.documentElement.lang = lang;
       document.title = word('pageTitle');
+      description.content = word('pageDescription');
       items.forEach((el) => { el.textContent = word(el.dataset.t); });
       langButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
       document.querySelectorAll('.home').forEach((a) => { a.href = `index.html?lang=${lang}#projects`; });
