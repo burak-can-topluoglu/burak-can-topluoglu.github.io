@@ -5,7 +5,7 @@
   <meta name="google-site-verification" content="a8any4Q03iGF3YYqhxrMYxRpkuZJN_E1ZuSJUox4cp8" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Burak Can Topluoğlu, Imports and Data Analysis</title>
-  <meta name="description" content="Portfolio and CV of Burak Can Topluoğlu, an import specialist and data analyst in Muğla, Türkiye.">
+  <meta name="description" content="Portfolio and CV of Burak Can Topluoğlu, an import specialist in Muğla, Türkiye, who works with data analysis.">
   <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://burak-can-topluoglu.github.io/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M4 23L11 17L17 20L28 8' fill='none' stroke='%23a8d8f5' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -60,6 +60,10 @@
     .certs a:hover { text-decoration-color: var(--ice); }
     #field { height: clamp(220px, 34vh, 380px); }
 
+    /* Eğitim: iki alt başlık */
+    .edu h3 { margin-bottom: 14px; color: var(--mist); font-size: 1.0625rem; font-weight: 400; }
+    .edu .certs + h3 { margin-top: 44px; }
+
     /* Deneyim: logo, firma adı ve konum */
     .job h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
     .job h3 a { text-decoration-color: var(--mist); text-decoration-thickness: 1px; }
@@ -75,20 +79,23 @@
     .logo.fix { background: #141414; }
     .logo.fix img { transform: scale(1.2); }
 
-    /* İletişim: profiller ve e-posta satırı */
-    .profiles { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 40px; }
+    /* İletişim: önce e-posta, altında profiller */
+    .contact .actions { gap: 14px 24px; margin: 40px 0 0; }
+    .contact .address { max-width: 100%; overflow-wrap: anywhere; }
+    .profiles { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 32px; }
     .profiles img { width: auto; height: 24px; max-width: 110px; margin-right: 10px; object-fit: contain; vertical-align: -6px; }
-    .contact .actions { margin-top: 28px; }
 
     @media (max-width: 720px) {
       .top nav { order: 3; width: 100%; gap: 4px 14px; font-size: .875rem; }
       #field { height: 170px; }
       .logo { width: 82px; height: 48px; }
+      .contact .address { padding: 14px 16px; }
     }
     @media print {
       .langs, .start, .profiles, .logo { display: none; }
       .contact .actions { display: block; margin: 8px 0; }
-      .contact .actions .button, .contact .actions .copy { display: none; }
+      .contact .actions .copy { display: none; }
+      .contact .address { padding: 0; background: none; color: #000; }
     }
   </style>
 </head>
@@ -126,7 +133,7 @@
       <h2 data-t="about.title">About</h2>
       <div class="about">
         <img src="profile.png" alt="Burak Can Topluoğlu" width="260" height="260">
-        <p data-t="about.text">I began with agriculture and feed commodity data in France. Today I work on raw material imports at Kılıç Holding, so I know these markets from both the numbers and the paperwork.</p>
+        <p data-t="about.text">I began in France with agriculture and feed commodity data, and now I work on the import side. I know these markets from both the numbers and the paperwork.</p>
       </div>
     </section>
 
@@ -156,9 +163,9 @@
           </h3>
           <p class="meta"><span data-t="fix.role">Export and Business Development Consultant</span> · <span data-t="fix.date">February – May 2025</span></p>
           <ul>
-            <li data-t="fix.1">Researched markets and competitors in machinery, chemicals, automotive and medical</li>
+            <li data-t="fix.1">Researched markets and competitors in machinery, chemicals, automotive and medical simulation products</li>
             <li data-t="fix.2">Prepared proposals and coordinated contracts</li>
-            <li data-t="fix.3">Contacted business customers abroad and tracked the results on dashboards</li>
+            <li data-t="fix.3">Contacted international business customers and tracked the results on dashboards</li>
           </ul>
         </article>
 
@@ -168,7 +175,7 @@
             <a href="https://www.groupe-techna.com">TECHNA</a>
             <span class="place" data-t="techna.place">Couëron, France</span>
           </h3>
-          <p class="meta"><span data-t="techna.role">Data Analyst Intern</span> · <span data-t="techna.date">July – September 2022 and 2023</span></p>
+          <p class="meta"><span data-t="techna.role">Data Analyst Intern</span> · <span data-t="techna.date">July – September 2022 and July – September 2023</span></p>
           <ul>
             <li data-t="techna.1">Worked on commodity data, market research and forecasting</li>
             <li data-t="techna.2">Interpreted in meetings and translated product modules between French and Turkish</li>
@@ -182,8 +189,8 @@
       <div>
         <article class="item">
           <h3><a href="commodity.html" data-t="p1.title">Feed and agriculture commodity analysis</a></h3>
-          <p class="meta" data-t="p1.meta">TECHNA, France. Python, BeautifulSoup, SQL, Excel, Tableau</p>
-          <p data-t="p1.text">Cleaned and analysed several years of commodity data, then built interactive dashboards and trend analyses for strategic planning.</p>
+          <p class="meta" data-t="p1.meta">Started during my TECHNA internship, updated in 2026. Python, BeautifulSoup, SQL, Excel, Tableau</p>
+          <p data-t="p1.text">Compared 56 quarters of feed raw material prices from 2013 to 2026. In the year to October 2026, fish oil more than tripled and fishmeal rose 79%.</p>
         </article>
 
         <article class="item">
@@ -199,45 +206,51 @@
       <h2 data-t="skills.title">Skills</h2>
       <dl>
         <div><dt data-t="s.imports">Imports</dt><dd data-t="s.importsText">Supplier research, proposal evaluation, Incoterms, payment methods (letter of credit, cash against documents, advance payment), shipping documents, container tracking, customs tracking, SAP MM</dd></div>
-        <div><dt data-t="s.data">Data</dt><dd>Python, SQL, R, Excel, Tableau, Power BI, BigQuery</dd></div>
-        <div><dt data-t="s.both">Both</dt><dd data-t="s.bothText">Market research, trend analysis, price and competitor analysis</dd></div>
-        <div><dt data-t="s.lang">Languages</dt><dd data-t="s.langText">Turkish (native), French and English (fluent)</dd></div>
+        <div><dt data-t="s.data">Data analysis</dt><dd>Python, SQL, R, Excel, Tableau, Power BI, BigQuery</dd></div>
+        <div><dt data-t="s.both">Market analysis</dt><dd data-t="s.bothText">Market research, trend analysis, price and competitor analysis</dd></div>
+        <div><dt data-t="s.lang">Languages</dt><dd data-t="s.langText">Turkish (native), French (fluent), English (fluent)</dd></div>
       </dl>
     </section>
 
     <section class="row" id="education">
-      <h2 data-t="edu.title">Education and certificates</h2>
-      <ul class="certs">
-        <li data-t="edu.degree">BA, French Language Education <span data-t="edu.uni">Hacettepe University, 2018 to 2024</span></li>
-        <li data-t="edu.trade">Foreign Trade <span>ODTÜ (METU), BİLGEİŞ</span></li>
-        <li><a href="https://www.coursera.org/account/accomplishments/verify/8QBOCEXOIHHB">International Business I</a> <span>Coursera</span></li>
-        <li><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/U5PDPYVXMSBX">Business Analytics</a> <span data-t="edu.penn">University of Pennsylvania</span></li>
-        <li><a href="https://www.coursera.org/account/accomplishments/professional-cert/certificate/RVSO386FLP5N">Google Data Analytics</a> <span>Google</span></li>
-        <li><a href="https://www.coursera.org/account/accomplishments/verify/LLP2NHH0SKIM">Databases and SQL for Data Science with Python</a> <span>IBM</span></li>
-        <li><a href="https://www.coursera.org/account/accomplishments/verify/9HUKXUI4U7CP">Data Visualization with Tableau</a> <span>Coursera</span></li>
-        <li><a href="https://www.coursera.org/account/accomplishments/verify/1FKQP2IU7562">Agile with Atlassian Jira</a> <span>Atlassian</span></li>
-      </ul>
+      <h2 data-t="edu.title">Education and Certifications</h2>
+      <div class="edu">
+        <h3 data-t="edu.school">Education</h3>
+        <ul class="certs">
+          <li data-t="edu.degree">B.A. in French Language Education <span data-t="edu.uni">Hacettepe University, 2018–2024</span></li>
+        </ul>
+        <h3 data-t="edu.courses">Courses and Certifications</h3>
+        <ul class="certs">
+          <li data-t="edu.trade">Foreign Trade Training <span>BİLGEİŞ, ODTÜ (METU)</span></li>
+          <li><a href="https://www.coursera.org/account/accomplishments/verify/8QBOCEXOIHHB">International Business I</a> <span>Coursera</span></li>
+          <li><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/U5PDPYVXMSBX">Business Analytics</a> <span data-t="edu.penn">University of Pennsylvania</span></li>
+          <li><a href="https://www.coursera.org/account/accomplishments/professional-cert/certificate/RVSO386FLP5N">Google Data Analytics</a> <span>Google</span></li>
+          <li><a href="https://www.coursera.org/account/accomplishments/verify/LLP2NHH0SKIM">Databases and SQL for Data Science with Python</a> <span>IBM</span></li>
+          <li><a href="https://www.coursera.org/account/accomplishments/verify/9HUKXUI4U7CP">Data Visualization with Tableau</a> <span>Coursera</span></li>
+          <li><a href="https://www.coursera.org/account/accomplishments/verify/1FKQP2IU7562">Agile with Atlassian Jira</a> <span>Atlassian</span></li>
+        </ul>
+      </div>
     </section>
 
+    <!-- Kopyala düğmesini extras.js, e-posta adresinin yanına ekler -->
     <section class="contact" id="contact">
       <h2 data-t="contact.title">Get in touch</h2>
-      <div class="profiles">
-        <a href="https://www.linkedin.com/in/burak-can-topluoglu"><img src="logo-linkedin.webp" alt="" onerror="this.remove()"><span data-t="contact.linkedin">View my LinkedIn</span></a>
-        <a href="https://theorg.com/org/kilic-holding-a-s/person/burak-can-topluoglu"><img src="logo-theorg.avif" alt="" onerror="this.remove()"><span data-t="contact.theorg">View my The Org profile</span></a>
-      </div>
       <div class="actions">
-        <a class="button" href="mailto:burak.can.topluoglu@outlook.com" data-t="contact.mail">Send me an email</a>
-        <span class="address">burak.can.topluoglu@outlook.com</span>
+        <a class="button address" href="mailto:burak.can.topluoglu@outlook.com">burak.can.topluoglu@outlook.com</a>
+      </div>
+      <div class="profiles">
+        <a href="https://www.linkedin.com/in/burak-can-topluoglu"><img src="logo-linkedin.webp" alt="" onerror="this.remove()">LinkedIn</a>
+        <a href="https://theorg.com/org/kilic-holding-a-s/person/burak-can-topluoglu"><img src="logo-theorg.avif" alt="" onerror="this.remove()">The Org</a>
       </div>
     </section>
   </main>
 
   <footer>© 2026 Burak Can Topluoğlu</footer>
-  <script src="lang.js?v=6"></script>
+  <script src="lang.js?v=8"></script>
   <script src="icons.js?v=3"></script>
   <script src="data.js"></script>
   <script src="preview.js"></script>
-  <script src="extras.js?v=4"></script>
+  <script src="extras.js?v=5"></script>
   <script src="site.js"></script>
 </body>
 </html>
