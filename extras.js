@@ -14,7 +14,7 @@
         ['Follow the customs process', 'I track customs clearance and Ministry of Agriculture and Forestry rules.'],
         ['Delivery and storage', 'I coordinate transport to the warehouse and receipt of the goods.']
       ],
-      copy: 'Copy my address', copied: 'Address copied'
+      copy: 'Copy', copied: 'Copied'
     },
     tr: {
       title: 'Bir ithalat nasıl ilerler?',
@@ -28,7 +28,7 @@
         ['Gümrük sürecini izlemek', 'Gümrük işlemlerini ve Tarım ve Orman Bakanlığı kurallarını takip ediyorum.'],
         ['Teslim ve depolama', 'Malın depoya sevkini ve teslim alınmasını koordine ediyorum.']
       ],
-      copy: 'Adresimi kopyala', copied: 'Adres kopyalandı'
+      copy: 'Kopyala', copied: 'Kopyalandı'
     },
     fr: {
       title: 'Comment se déroule un import',
@@ -42,7 +42,7 @@
         ['Suivre la douane', 'Je suis le dédouanement et les règles du ministère turc de l’Agriculture et des Forêts.'],
         ['Livraison et stockage', 'Je coordonne le transport vers l’entrepôt et la réception des marchandises.']
       ],
-      copy: 'Copier mon adresse', copied: 'Adresse copiée'
+      copy: 'Copier', copied: 'Copié'
     }
   };
 
